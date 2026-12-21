@@ -11,10 +11,6 @@ export type RailBrand = {
 
 // ✏️ برندها و لینک‌ها رو می‌تونی اینجا عوض کنی. برای لوگوی واقعی، فایل رو توی public/images/brands/ بذار و مسیرش رو در logo بنویس.
 export const RAIL_BRANDS: RailBrand[] = [
-  { name: "Dyson", url: "https://www.dyson.com", icon: DryerIcon },
-  { name: "ghd", url: "https://www.ghdhair.com", icon: DryerIcon },
-  { name: "BaByliss", url: "https://www.babyliss.com", icon: BrushIcon },
-  { name: "Shark", url: "https://www.sharkclean.com", icon: DryerIcon },
   { name: "Maybelline", url: "https://www.maybelline.com", icon: MascaraIcon },
   { name: "MAC", url: "https://www.maccosmetics.com", icon: LipstickIcon },
   { name: "NYX", url: "https://www.nyxcosmetics.com", icon: LipstickIcon },
@@ -27,4 +23,8 @@ export const RAIL_BRANDS: RailBrand[] = [
   { name: "NIVEA", url: "https://www.nivea.com", icon: CreamIcon },
   { name: "Garnier", url: "https://www.garnier.com", icon: MirrorIcon },
   { name: "Essie", url: "https://www.essie.com", icon: PolishIcon },
+  { name: "Dyson", url: "https://www.dyson.com", icon: DryerIcon },
+  { name: "ghd", url: "https://www.ghdhair.com", icon: DryerIcon },
+  { name: "BaByliss", url: "https://www.babyliss.com", icon: BrushIcon },
+  { name: "Shark", url: "https://www.sharkclean.com", icon: DryerIcon },
 ];

@@ -39,7 +39,7 @@ export function Wordmark({ sub = true }: { sub?: boolean }) {
   return (
     <span className="wordmark" dir="ltr" lang="en" aria-hidden>
       <span className="wm-letters">{"LUXORA".split("").map((c, i) => <span key={i} className="wm-l" style={{ ["--i" as string]: i }}>{c}</span>)}</span>
-      {sub && <span className="wm-sub">HAIR TECHNOLOGY</span>}
+      {sub && <span className="wm-sub">BEAUTY STORE</span>}
     </span>
   );
 }

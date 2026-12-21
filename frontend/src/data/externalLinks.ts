@@ -35,18 +35,5 @@ const LINKS: Record<string, string> = {
   "babyliss": "https://babyliss.com/",
 };
 
-export function getExternalHref(label: string): string | undefined {
-  const key = label.toLowerCase().trim();
-  if (LINKS[key]) return LINKS[key];
-  if (/رژ لب|برق لب|أحمر الشفاه|شفاه/.test(key)) return LINKS["lipstick & lip gloss"];
-  if (/سشوار|مجفف|مجففات/.test(key)) return LINKS["hair dryers"];
-  if (/اتو مو|مملسات|straight/.test(key)) return LINKS.straighteners;
-  if (/فر|تجعيد|curl/.test(key)) return LINKS["curling tools"];
-  if (/برس|فرش|مشط|أمشاط/.test(key)) return LINKS["brushes & combs"];
-  if (/شامپو|بلسم|شعر|hair/.test(key)) return LINKS["shampoo & conditioner"];
-  if (/سرم|سيروم|serum/.test(key)) return LINKS.serums;
-  if (/ضدآفتاب|واقي شمسي|sunscreen/.test(key)) return LINKS.sunscreen;
-  if (/عطر|عطور|perfume/.test(key)) return LINKS["women's perfume"];
-  if (/لاک|طلاء الأظافر|nail/.test(key)) return LINKS["nail polish"];
-  return undefined;
-}
+// The store now has its own products, so menu items no longer open external shops.
+export function getExternalHref(_label: string): string | undefined { return undefined; }

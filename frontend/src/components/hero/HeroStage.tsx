@@ -167,7 +167,7 @@ export default function HeroStage({ t, locale }: { t: Hero; locale: Locale }) {
     };
   }, [locale]);
 
-  const shop = `/${locale}/shop`;
+  const shop = `/${locale}`;
   return (
     <section ref={wrap} className="story" data-mode={mode} aria-label={t.alt}>
         <div ref={pin} className="story-pin">

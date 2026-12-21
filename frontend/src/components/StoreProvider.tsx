@@ -9,8 +9,8 @@ const Ctx = createContext<Store | null>(null);
 const read = <T,>(key: string, fallback: T): T => { try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; } catch { return fallback; } };
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [products, setProducts] = useState(seed); const [user, setUser] = useState<User | null>(null); const [cart, setCart] = useState<Record<string, number>>({}); const [orders, setOrders] = useState<Order[]>([]);
-  useEffect(() => { setProducts(read("luxora_products", seed)); setUser(read("luxora_user", null)); setCart(read("luxora_cart", {})); setOrders(read("luxora_orders", [])); }, []);
-  useEffect(() => { localStorage.setItem("luxora_products", JSON.stringify(products)); }, [products]); useEffect(() => { localStorage.setItem("luxora_cart", JSON.stringify(cart)); }, [cart]); useEffect(() => { localStorage.setItem("luxora_orders", JSON.stringify(orders)); }, [orders]);
+  useEffect(() => { setProducts(read("luxora_products_v2", seed)); setUser(read("luxora_user", null)); setCart(read("luxora_cart_v2", {})); setOrders(read("luxora_orders", [])); }, []);
+  useEffect(() => { localStorage.setItem("luxora_products_v2", JSON.stringify(products)); }, [products]); useEffect(() => { localStorage.setItem("luxora_cart_v2", JSON.stringify(cart)); }, [cart]); useEffect(() => { localStorage.setItem("luxora_orders", JSON.stringify(orders)); }, [orders]);
   const register = (u: User & { password: string }) => { localStorage.setItem("luxora_account", JSON.stringify(u)); const safe = { name: u.name, email: u.email, phone: u.phone, createdAt: u.createdAt }; setUser(safe); localStorage.setItem("luxora_user", JSON.stringify(safe)); return true; };
   const login = (email: string, password: string) => { const a = read<User & { password: string } | null>("luxora_account", null); if (!a || a.email !== email || a.password !== password) return false; setUser(a); localStorage.setItem("luxora_user", JSON.stringify(a)); return true; };
   const logout = () => { setUser(null); localStorage.removeItem("luxora_user"); };

@@ -6,7 +6,6 @@ import type { Dict, Locale } from "@/lib/i18n";
 import { MEGA } from "@/data/mega";
 import { getExternalHref } from "@/data/externalLinks";
 import Logo, { Wordmark } from "./Logo";
-import ThemeToggle from "./ThemeToggle";
 import SearchPanel from "./SearchPanel";
 import { ArrowIcon, ChevronDown, CloseIcon, MenuIcon, SearchIcon } from "./Icons";
 
@@ -44,12 +43,15 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
   const closeMega = () => { window.clearTimeout(closeTimer.current); closeTimer.current = window.setTimeout(() => setMegaOpen(false), 140); };
   const closeSearch = useCallback(() => setSearchOpen(false), []);
 
-  const shopHref = `/${locale}/shop`;
+  const shopHref = `/${locale}`;
+  const expHref = `/${locale}/experience`;
+  const expLabel = locale === "en" ? "Experience" : locale === "ar" ? "التجربة" : "تجربه لوکسورا";
   const accountHref = `/${locale}/account`;
   const cartHref = `/${locale}/cart`;
   const accountLabel = locale === "en" ? "Account" : locale === "ar" ? "الحساب" : "حساب کاربری";
   const cartLabel = locale === "en" ? "Cart" : locale === "ar" ? "السلة" : "سبد خرید";
   const links = [
+    { href: expHref, label: expLabel },
     { href: `/${locale}/brands`, label: t.nav.brands },
     { href: `/${locale}/about`, label: t.nav.about },
     { href: `/${locale}/contact`, label: t.nav.contact },
@@ -85,7 +87,6 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
               {other === "fa" ? "فارسی" : other === "ar" ? "العربية" : "EN"}
             </a>
             </span>
-            <span className="hidden lg:block"><ThemeToggle label={t.nav.theme} /></span>
             <Link href={accountHref} className="hidden rounded-full border border-[var(--hdr-line)] px-3 py-2 text-xs font-bold lg:block">{accountLabel}</Link>
             <Link href={cartHref} className="hidden rounded-full border border-[var(--hdr-line)] px-3 py-2 text-xs font-bold lg:block">{cartLabel}</Link>
             <button type="button" className={`burger lg:hidden ${open ? "is-open" : ""}`} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? t.nav.close : t.nav.menu} onClick={() => setOpen(!open)}>
@@ -101,7 +102,7 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
             <div className="mx-auto grid max-w-7xl gap-8 px-5 py-8 lg:grid-cols-[repeat(5,1fr)_1.25fr]">
               {mega.groups.map((g) => (
                 <div key={g.title}>
-                  <p className="label-caps text-accent">{g.title}</p>
+                  <Link href={`${shopHref}?cat=${g.cat}`} className="label-caps text-accent hover:underline" onClick={() => setMegaOpen(false)}>{g.title}</Link>
                   <ul className="mt-3">
                     {g.items.map((it) => {
                       const external = getExternalHref(it);
@@ -113,7 +114,7 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
               <div className="rounded-2xl border border-[var(--hdr-line)] p-5" style={{ background: "var(--accent-soft)" }}>
                 <p className="label-caps text-accent">{mega.filtersTitle}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {mega.filters.map((f) => <Link key={f} href={`${shopHref}?filter=${encodeURIComponent(f)}`} className="chip" onClick={() => setMegaOpen(false)}>{f}</Link>)}
+                  {mega.filters.map((f) => <Link key={f.label} href={`${shopHref}?${f.qs}`} className="chip" onClick={() => setMegaOpen(false)}>{f.label}</Link>)}
                 </div>
                 <p className="mt-5 text-base font-extrabold">{mega.featuredTitle}</p>
                 <p className="mt-1 text-sm opacity-80">{mega.featuredText}</p>
@@ -151,7 +152,6 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
               <a href={switchHref} hrefLang={other} lang={other} className="mnav-pref" aria-label={t.nav.language}>
                 <span className="mnav-pref-k">{t.nav.langWord}</span><span className="mnav-pref-v">{other === "fa" ? "فارسی" : other === "ar" ? "العربية" : "English"}</span>
               </a>
-              <div className="mnav-pref"><span className="mnav-pref-k">{t.nav.themeWord}</span><ThemeToggle label={t.nav.theme} /></div>
             </div>
           </nav>
         )}

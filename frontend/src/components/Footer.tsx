@@ -7,7 +7,7 @@ import { PhoneIcon } from "./Icons";
 
 export default function Footer({ locale, t }: { locale: Locale; t: Dict }) {
   const f = t.footer;
-  const shop = `/${locale}/shop`;
+  const shop = `/${locale}`;
   return (
     <footer className="site-footer page-layer">
       <HairLazy />

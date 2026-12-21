@@ -29,7 +29,7 @@ export default function SearchPanel({ locale, open, onClose }: { locale: Locale;
   }, [open, onClose]);
 
   if (!open) return null;
-  const go = (term: string) => { onClose(); router.push(`/${locale}/shop?q=${encodeURIComponent(term)}`); };
+  const go = (term: string) => { onClose(); router.push(`/${locale}?q=${encodeURIComponent(term)}#store`); };
   const popular = m.groups.slice(0, 3).map((g) => g.items[0]).concat(m.groups[3].items[0], m.groups[1].items[0]);
 
   return (

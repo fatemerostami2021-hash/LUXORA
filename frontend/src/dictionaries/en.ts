@@ -114,7 +114,7 @@ export const en = {
     explore: "Footer navigation", note: "Prices, shipping, warranty and payment options will depend on your region.",
     about: "LUXORA is a beauty destination for women: hair technology, makeup, skincare and fragrance, chosen with care and presented with elegance.",
     shopTitle: "Shop", companyTitle: "Company", supportTitle: "Support", contactTitle: "Talk to us", followTitle: "Follow us",
-    shop: ["Hair Tools", "Makeup", "Skincare", "Fragrance & Body", "Hair Care"],
+    shop: ["Lips", "Eyes", "Face", "Brushes & tools", "Skincare"],
     support: ["Shipping & Delivery", "Returns & Refunds", "Warranty", "Frequently Asked Questions"],
     call: "Call us", email: "Email", rights: "All rights reserved.", hairNote: "Beauty flows. So does your style.",
   },
