@@ -66,13 +66,15 @@ export default function Storefront({ locale }: { locale: Locale }) {
   const deals = useMemo(() => shopProducts.filter((p) => discountOf(p) > 0 && p.stock > 0).sort((a, b) => discountOf(b) - discountOf(a)).slice(0, 10), []);
   const catCounts = useMemo(() => { const m: Record<string, number> = {}; for (const p of applyFilters(f, "cat")) m[p.category] = (m[p.category] || 0) + 1; return m; }, [f]);
   const brandCounts = useMemo(() => { const m: Record<string, number> = {}; for (const p of applyFilters(f, "brands")) m[p.brand] = (m[p.brand] || 0) + 1; return m; }, [f]);
+  useEffect(() => { const on = () => setDrawer(true); window.addEventListener("luxora:filters", on); return () => window.removeEventListener("luxora:filters", on); }, []);
+  useEffect(() => { if (sp.get("filters") === "1") { setDrawer(true); const q = filtersToQuery(parseFilters(sp)); router.replace(`${pathname}${q ? `?${q}` : ""}`, { scroll: false }); } }, [spKey]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { document.documentElement.classList.toggle("menu-open", drawer); return () => document.documentElement.classList.remove("menu-open"); }, [drawer]);
 
   const chips: { key: string; label: string; clear: () => void }[] = [];
   if (f.q) chips.push({ key: "q", label: `«${f.q}»`, clear: () => update({ q: "" }) });
   if (f.cat) chips.push({ key: "cat", label: catLabel(f.cat, locale), clear: () => update({ cat: "" }) });
   f.brands.forEach((b) => chips.push({ key: `b-${b}`, label: b, clear: () => toggle("brands", b) }));
-  f.colors.forEach((c) => chips.push({ key: `c-${c}`, label: colorFacets.find((x) => x.en === c)?.[locale === "fa" ? "fa" : "en"] ?? c, clear: () => toggle("colors", c) }));
+  f.colors.forEach((c) => chips.push({ key: `c-${c}`, label: colorFacets.find((x) => x.en === c)?.[locale] ?? c, clear: () => toggle("colors", c) }));
   if (f.min !== null || f.max !== null) chips.push({ key: "price", label: `$${f.min ?? priceBounds.min} – $${f.max ?? priceBounds.max}`, clear: () => update({ min: null, max: null }) });
   if (f.rating) chips.push({ key: "rating", label: t.ratingUp(f.rating), clear: () => update({ rating: 0 }) });
   if (f.deal) chips.push({ key: "deal", label: t.onlyDeal, clear: () => update({ deal: false }) });
@@ -106,7 +108,7 @@ export default function Storefront({ locale }: { locale: Locale }) {
         <div className="flex flex-wrap gap-2">
           {colorFacets.map((c) => {
             const on = f.colors.includes(c.en);
-            return <button key={c.en} type="button" onClick={() => toggle("colors", c.en)} aria-pressed={on} title={locale === "fa" ? c.fa : c.en} className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${on ? "border-[var(--accent)] bg-[var(--accent-soft)] text-fg" : "border-line text-fg"}`}><i className="block h-3.5 w-3.5 rounded-full border border-black/10" style={{ background: c.hex }} />{locale === "fa" ? c.fa : c.en}</button>;
+            return <button key={c.en} type="button" onClick={() => toggle("colors", c.en)} aria-pressed={on} title={c[locale]} className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${on ? "border-[var(--accent)] bg-[var(--accent-soft)] text-fg" : "border-line text-fg"}`}><i className="block h-3.5 w-3.5 rounded-full border border-black/10" style={{ background: c.hex }} />{c[locale]}</button>;
           })}
         </div>
       </Group>
@@ -181,7 +183,7 @@ export default function Storefront({ locale }: { locale: Locale }) {
           <div className="min-w-0">
             <div className="rounded-2xl border border-line bg-surface p-3 sm:p-4">
               <div className="flex items-center gap-3">
-                <button type="button" onClick={() => setDrawer(true)} className="btn-ghost !h-10 shrink-0 !px-4 text-sm lg:hidden">{t.filters}{chips.length ? ` (${fmtNum(chips.length, locale)})` : ""}</button>
+                <button type="button" onClick={() => setDrawer(true)} className="btn-ghost !h-10 shrink-0 !px-4 text-sm lg:!hidden">{t.filters}{chips.length ? ` (${fmtNum(chips.length, locale)})` : ""}</button>
                 <p className="ms-auto shrink-0 text-sm font-bold text-muted" aria-live="polite">{t.results(list.length)}</p>
               </div>
               <div className="sf-scroll mt-3 flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label={t.sortBy}>
@@ -216,9 +218,9 @@ export default function Storefront({ locale }: { locale: Locale }) {
 
       {/* Mobile filter drawer */}
       {drawer && (
-        <div className="fixed inset-0 z-[80] lg:hidden" role="dialog" aria-modal="true" aria-label={t.filtersTitle}>
+        <div className="fixed inset-0 z-[90]" role="dialog" aria-modal="true" aria-label={t.filtersTitle}>
           <button type="button" aria-label="Close" className="absolute inset-0 bg-black/50" onClick={() => setDrawer(false)} />
-          <div className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-3xl bg-surface shadow-2xl">
+          <div className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-3xl bg-surface shadow-2xl lg:inset-y-0 lg:end-0 lg:start-auto lg:max-h-none lg:w-[26rem] lg:rounded-none lg:rounded-s-3xl">
             <div className="flex items-center justify-between border-b border-line px-5 py-4"><p className="text-lg font-extrabold text-fg">{t.filtersTitle}</p><button type="button" onClick={() => setDrawer(false)} className="icon-btn" aria-label="Close"><CloseIcon width={18} height={18} /></button></div>
             <div className="flex-1 overflow-y-auto px-5 pb-4">{filterPanel}</div>
             <div className="flex gap-3 border-t border-line p-4">

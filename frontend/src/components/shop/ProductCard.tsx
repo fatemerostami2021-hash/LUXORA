@@ -1,7 +1,8 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { BAR_TEXT } from "./barText";
 import type { ShopProduct } from "@/data/shop";
 import type { Locale } from "@/lib/i18n";
 import { useStore } from "@/components/StoreProvider";
@@ -19,19 +20,37 @@ export function Stars({ value, locale }: { value: number; locale: Locale }) {
 
 export default function ProductCard({ p, locale, priority = false }: { p: ShopProduct; locale: Locale; priority?: boolean }) {
   const t = SHOP_TEXT[locale];
-  const { addToCart } = useStore();
+  const { addToCart, cart } = useStore();
+  const inCart = cart[p.id] || 0;
+  const ref = useRef<HTMLElement>(null);
+  const [phase, setPhase] = useState<"ssr" | "pre" | "in">("ssr");
+  useEffect(() => {
+    const el = ref.current; if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setPhase("in"); return; }
+    setPhase("pre");
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { setPhase("in"); io.disconnect(); } }, { rootMargin: "0px 0px -8% 0px" });
+    io.observe(el); return () => io.disconnect();
+  }, []);
+  const tilt = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse") return; const el = ref.current; if (!el) return; const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.setProperty("--ry", `${(x * 9).toFixed(2)}deg`); el.style.setProperty("--rx", `${(-y * 9).toFixed(2)}deg`); el.style.setProperty("--mx", `${((x + 0.5) * 100).toFixed(0)}%`); el.style.setProperty("--my", `${((y + 0.5) * 100).toFixed(0)}%`);
+  };
+  const untilt = () => { const el = ref.current; if (!el) return; el.style.setProperty("--ry", "0deg"); el.style.setProperty("--rx", "0deg"); };
   const [done, setDone] = useState(false);
   const off = discountOf(p);
   const out = p.stock <= 0;
   const href = `/${locale}/product/${p.id}`;
   const add = () => { addToCart(p.id); setDone(true); window.setTimeout(() => setDone(false), 1600); };
+  const bt = BAR_TEXT[locale];
   return (
-    <article className="sf-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-shadow duration-300 hover:shadow-[var(--shadow)]">
+    <article ref={ref} onPointerMove={tilt} onPointerLeave={untilt} data-phase={phase} className={`sf-card group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-surface ${inCart ? "border-[var(--accent)]" : "border-line"}`}>
+      <span className="sf-shine" aria-hidden="true" />
       <Link href={href} className="relative block aspect-square overflow-hidden bg-[var(--accent-soft)]" aria-label={nameOf(p, locale)}>
         <Image src={imgOf(p)} alt="" width={720} height={720} sizes="(min-width:1280px) 22vw, (min-width:768px) 30vw, 48vw" priority={priority}
           className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${out ? "opacity-60 grayscale-[.4]" : ""}`} />
         <span className="absolute start-2 top-2 flex flex-col gap-1">
           {p.isNew && <span className="rounded-full bg-fg px-2.5 py-1 text-[.68rem] font-bold text-white">{t.newBadge}</span>}
+          {inCart > 0 && <span className="lx-bump inline-flex items-center gap-1 rounded-full bg-[var(--accent)] px-2.5 py-1 text-[.68rem] font-bold text-white"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500" /></svg>{bt.inCart}</span>}
         </span>
         {out && <span className="absolute inset-x-0 bottom-0 bg-black/55 py-1.5 text-center text-xs font-bold text-white">{t.outOfStock}</span>}
       </Link>
@@ -55,8 +74,8 @@ export default function ProductCard({ p, locale, priority = false }: { p: ShopPr
             {off > 0 && p.oldPrice ? <p className="mt-1 text-xs text-muted line-through">{fmtPrice(p.oldPrice)}</p> : null}
           </div>
         </div>
-        <button type="button" onClick={add} disabled={out} className="btn-primary mt-2 !h-10 w-full justify-center !px-3 text-[.85rem] disabled:cursor-not-allowed disabled:opacity-50 disabled:!transform-none">
-          {out ? t.outOfStock : done ? t.added : t.addToCart}
+        <button type="button" onClick={add} disabled={out} className={`btn-primary mt-2 !h-10 w-full justify-center !px-3 text-[.85rem] disabled:cursor-not-allowed disabled:opacity-50 disabled:!transform-none ${inCart > 0 ? "sf-incart" : ""}`}>
+          {out ? t.outOfStock : done ? `✓ ${t.added}` : inCart > 0 ? `✓ ${bt.inCart} (${fmtNum(inCart, locale)}) +` : t.addToCart}
         </button>
       </div>
     </article>

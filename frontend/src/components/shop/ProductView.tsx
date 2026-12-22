@@ -87,9 +87,9 @@ export default function ProductView({ id, locale }: { id: string; locale: Locale
 
           {p.colors.length > 0 && (
             <div className="mt-6">
-              <p className="text-sm font-extrabold text-fg">{t.shade}: <span className="font-semibold text-muted">{locale === "fa" ? cur.fa : cur.en}</span></p>
+              <p className="text-sm font-extrabold text-fg">{t.shade}: <span className="font-semibold text-muted">{cur[locale]}</span></p>
               <div className="mt-3 flex flex-wrap gap-3">
-                {p.colors.map((c, i) => <button key={c.en} type="button" onClick={() => setColor(i)} aria-label={locale === "fa" ? c.fa : c.en} aria-pressed={color === i} className={`h-10 w-10 rounded-full border-2 p-0.5 ${color === i ? "border-[var(--accent)]" : "border-line"}`}><span className="block h-full w-full rounded-full border border-black/10" style={{ background: c.hex }} /></button>)}
+                {p.colors.map((c, i) => <button key={c.en} type="button" onClick={() => setColor(i)} aria-label={c[locale]} aria-pressed={color === i} className={`h-10 w-10 rounded-full border-2 p-0.5 ${color === i ? "border-[var(--accent)]" : "border-line"}`}><span className="block h-full w-full rounded-full border border-black/10" style={{ background: c.hex }} /></button>)}
               </div>
             </div>
           )}

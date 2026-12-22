@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/vazirmatn";
-import "@fontsource-variable/cormorant-garamond/wght.css";
-import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/playfair-display";
+import "@fontsource-variable/playfair-display/wght-italic.css";
+import "@fontsource/estedad/400.css";
+import "@fontsource/estedad/500.css";
+import "@fontsource/estedad/700.css";
+import "@fontsource/estedad/800.css";
+import "@fontsource/estedad/900.css";
 import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BrandRail from "@/components/BrandRail";
 import ChatWidget from "@/components/ChatWidget";
 import CookieNotice from "@/components/CookieNotice";
+import BottomBar from "@/components/BottomBar";
 import { SITE_URL } from "@/lib/seo";
 import { SITE } from "@/data/site";
 import ScrollEffects from "@/components/ScrollEffects";
@@ -70,6 +75,7 @@ export default async function RootLayout({
         <Footer locale={locale} t={t} />
         <ChatWidget locale={locale} />
         <CookieNotice locale={locale} />
+        <BottomBar locale={locale} />
         <ScrollEffects />
         <MouseMotion />
       </StoreProvider></body>

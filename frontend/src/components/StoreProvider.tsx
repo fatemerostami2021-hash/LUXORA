@@ -14,7 +14,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const register = (u: User & { password: string }) => { localStorage.setItem("luxora_account", JSON.stringify(u)); const safe = { name: u.name, email: u.email, phone: u.phone, createdAt: u.createdAt }; setUser(safe); localStorage.setItem("luxora_user", JSON.stringify(safe)); return true; };
   const login = (email: string, password: string) => { const a = read<User & { password: string } | null>("luxora_account", null); if (!a || a.email !== email || a.password !== password) return false; setUser(a); localStorage.setItem("luxora_user", JSON.stringify(a)); return true; };
   const logout = () => { setUser(null); localStorage.removeItem("luxora_user"); };
-  const addToCart = (id: string) => setCart((c) => ({ ...c, [id]: (c[id] || 0) + 1 }));
+  const addToCart = (id: string) => { setCart((c) => ({ ...c, [id]: (c[id] || 0) + 1 })); if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("luxora:added", { detail: { id } })); };
   const removeFromCart = (id: string) => setCart((c) => { const n = (c[id] || 0) - 1; const next = { ...c }; if (n <= 0) delete next[id]; else next[id] = n; return next; });
   const clearCart = () => setCart({}); const updatePrice = (id: string, price: number) => setProducts((ps) => ps.map((p) => p.id === id ? { ...p, price } : p));
   const total = useMemo(() => Object.entries(cart).reduce((sum, [id, qty]) => sum + (products.find((p) => p.id === id)?.price || 0) * qty, 0), [cart, products]);

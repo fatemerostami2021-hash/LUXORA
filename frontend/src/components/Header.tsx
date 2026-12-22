@@ -6,6 +6,7 @@ import type { Dict, Locale } from "@/lib/i18n";
 import { MEGA } from "@/data/mega";
 import { getExternalHref } from "@/data/externalLinks";
 import Logo, { Wordmark } from "./Logo";
+import LangFlags from "./LangFlags";
 import SearchPanel from "./SearchPanel";
 import { ArrowIcon, ChevronDown, CloseIcon, MenuIcon, SearchIcon } from "./Icons";
 
@@ -82,16 +83,11 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
 
           <div className="flex items-center gap-2">
             <button type="button" className="icon-btn" aria-label={t.nav.search} onClick={() => setSearchOpen(true)}><SearchIcon width={18} height={18} /></button>
-            <span className="hidden lg:block">
-            <a href={switchHref} hrefLang={other} lang={other} aria-label={t.nav.language} className="icon-btn !w-auto px-4 text-sm font-bold">
-              {other === "fa" ? "فارسی" : other === "ar" ? "العربية" : "EN"}
-            </a>
-            </span>
+            <span className="hidden lg:block"><LangFlags locale={locale} size={26} /></span>
             <Link href={accountHref} className="hidden rounded-full border border-[var(--hdr-line)] px-3 py-2 text-xs font-bold lg:block">{accountLabel}</Link>
             <Link href={cartHref} className="hidden rounded-full border border-[var(--hdr-line)] px-3 py-2 text-xs font-bold lg:block">{cartLabel}</Link>
             <button type="button" className={`burger lg:hidden ${open ? "is-open" : ""}`} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? t.nav.close : t.nav.menu} onClick={() => setOpen(!open)}>
               <span className="burger-bars" aria-hidden><i /><i /><i /></span>
-              <span className="burger-word">{t.nav.menuWord}</span>
             </button>
           </div>
         </div>
@@ -149,9 +145,7 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
               <li className="border-b border-[var(--hdr-line)]"><Link href={cartHref} className="mnav-row">{cartLabel}</Link></li>
             </ul>
             <div className="mnav-prefs" role="group" aria-label={t.nav.prefs}>
-              <a href={switchHref} hrefLang={other} lang={other} className="mnav-pref" aria-label={t.nav.language}>
-                <span className="mnav-pref-k">{t.nav.langWord}</span><span className="mnav-pref-v">{other === "fa" ? "فارسی" : other === "ar" ? "العربية" : "English"}</span>
-              </a>
+              <div className="mnav-pref"><span className="mnav-pref-k">{t.nav.langWord}</span><LangFlags locale={locale} size={34} /></div>
             </div>
           </nav>
         )}

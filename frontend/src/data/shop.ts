@@ -1,6 +1,6 @@
 // Generated demo catalog. Prices are placeholders (USD). Edit freely.
-export type Colour = { fa: string; en: string; hex: string };
-export type ShopProduct = { id: string; category: string; brand: string; price: number; oldPrice: number | null; rating: number; ratingCount: number; sold: number; stock: number; name: { fa: string; en: string }; description: { fa: string; en: string }; colors: Colour[]; isNew: boolean; tags: string[] };
+export type Colour = { fa: string; en: string; ar: string; hex: string };
+export type ShopProduct = { id: string; category: string; brand: string; price: number; oldPrice: number | null; rating: number; ratingCount: number; sold: number; stock: number; name: { fa: string; en: string; ar: string }; description: { fa: string; en: string; ar: string }; colors: Colour[]; isNew: boolean; tags: string[] };
 export const shopCategories = [
  {
   "id": "lips",
@@ -70,22 +70,26 @@ export const shopProducts: ShopProduct[] = [
   "stock": 40,
   "name": {
    "fa": "رژ لب مات سلبریتی نیودز اولاین",
-   "en": "Eveline Celebrity Nudes Lipstick"
+   "en": "Eveline Celebrity Nudes Lipstick",
+   "ar": "أحمر شفاه إيفلين سيليبريتي نيودز"
   },
   "description": {
    "fa": "رژ لب با رنگ‌های نود و پوشش یکدست و بافت نرم؛ مناسب استفاده روزانه.",
-   "en": "Creamy lipstick in wearable nude shades with an even, comfortable finish."
+   "en": "Creamy lipstick in wearable nude shades with an even, comfortable finish.",
+   "ar": "أحمر شفاه كريمي بدرجات نيود أنيقة ولمسة نهائية متجانسة ومريحة."
   },
   "colors": [
    {
     "fa": "نود صورتی",
     "en": "Pink nude",
-    "hex": "#d9958f"
+    "hex": "#d9958f",
+    "ar": "نيود وردي"
    },
    {
     "fa": "نود قهوه‌ای",
     "en": "Brown nude",
-    "hex": "#b8736a"
+    "hex": "#b8736a",
+    "ar": "نيود بني"
    }
   ],
   "isNew": false,
@@ -103,11 +107,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 12,
   "name": {
    "fa": "ست هدیه آرایشی گلم با کیف",
-   "en": "Glam Beauty Gift Set with Pouch"
+   "en": "Glam Beauty Gift Set with Pouch",
+   "ar": "مجموعة هدايا جلام للمكياج مع حقيبة"
   },
   "description": {
    "fa": "ست آرایشی شامل ریمل، رژگونه و پودر در کیف مخمل؛ گزینه‌ی آماده برای هدیه.",
-   "en": "A makeup gift set with mascara, blush and powder in a velvet pouch, ready to give."
+   "en": "A makeup gift set with mascara, blush and powder in a velvet pouch, ready to give.",
+   "ar": "مجموعة مكياج تضم ماسكارا وأحمر خدود وبودرة في حقيبة مخملية، جاهزة للإهداء."
   },
   "colors": [],
   "isNew": false,
@@ -127,17 +133,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 60,
   "name": {
    "fa": "برق لب دسی",
-   "en": "Dessi Lip Gloss"
+   "en": "Dessi Lip Gloss",
+   "ar": "ملمّع شفاه ديسي"
   },
   "description": {
    "fa": "برق لب صورتی با درخشش بالا و حس سبک روی لب.",
-   "en": "A glossy pink lip gloss with high shine and a light feel."
+   "en": "A glossy pink lip gloss with high shine and a light feel.",
+   "ar": "ملمّع شفاه وردي بلمعان عالٍ وملمس خفيف."
   },
   "colors": [
    {
     "fa": "صورتی",
     "en": "Pink",
-    "hex": "#f08aa8"
+    "hex": "#f08aa8",
+    "ar": "وردي"
    }
   ],
   "isNew": false,
@@ -155,22 +164,26 @@ export const shopProducts: ShopProduct[] = [
   "stock": 25,
   "name": {
    "fa": "رژ لب مایع لیپ لنژری ان‌وای‌ایکس",
-   "en": "NYX Lip Lingerie Liquid Lipstick"
+   "en": "NYX Lip Lingerie Liquid Lipstick",
+   "ar": "أحمر شفاه سائل ليب لانجري من NYX"
   },
   "description": {
    "fa": "رژ لب مایع مات با ماندگاری بالا و رنگ‌دهی کامل در یک بار کشیدن.",
-   "en": "A matte liquid lipstick with high pigment and long wear in one swipe."
+   "en": "A matte liquid lipstick with high pigment and long wear in one swipe.",
+   "ar": "أحمر شفاه سائل مطفي بصبغة عالية وثبات طويل بضربة واحدة."
   },
   "colors": [
    {
     "fa": "قهوه‌ای کاراملی",
     "en": "Caramel brown",
-    "hex": "#9b5f46"
+    "hex": "#9b5f46",
+    "ar": "بني كراميل"
    },
    {
     "fa": "رز",
     "en": "Rose",
-    "hex": "#c4607a"
+    "hex": "#c4607a",
+    "ar": "وردي غامق"
    }
   ],
   "isNew": false,
@@ -188,17 +201,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 18,
   "name": {
    "fa": "تینت لب لایه‌برداشتنی میبلین",
-   "en": "Maybelline Peel Off Lip Stain"
+   "en": "Maybelline Peel Off Lip Stain",
+   "ar": "تينت شفاه قابل للإزالة من ميبيلين"
   },
   "description": {
    "fa": "تینت لب مایع که روی لب خشک می‌شود و مانند لایه‌ای نازک برداشته می‌شود؛ رنگ می‌ماند.",
-   "en": "A liquid lip stain that dries and peels off, leaving the colour behind."
+   "en": "A liquid lip stain that dries and peels off, leaving the colour behind.",
+   "ar": "تينت شفاه سائل يجف ويُزال كطبقة رقيقة ويترك اللون على الشفاه."
   },
   "colors": [
    {
     "fa": "رز",
     "en": "Rose",
-    "hex": "#c45a85"
+    "hex": "#c45a85",
+    "ar": "وردي غامق"
    }
   ],
   "isNew": true,
@@ -216,17 +232,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 30,
   "name": {
    "fa": "روغن لب الماسی طعم خربزه",
-   "en": "Diamond Lip Oil – Melon"
+   "en": "Diamond Lip Oil – Melon",
+   "ar": "زيت شفاه دايموند بنكهة الشمام"
   },
   "description": {
    "fa": "روغن لب مرطوب‌کننده با براقیت آینه‌ای و رنگ ملایم هلویی.",
-   "en": "A nourishing lip oil with mirror shine and a soft peach tint."
+   "en": "A nourishing lip oil with mirror shine and a soft peach tint.",
+   "ar": "زيت شفاه مغذٍّ بلمعان مرآوي ولون خوخي ناعم."
   },
   "colors": [
    {
     "fa": "خربزه",
     "en": "Melon",
-    "hex": "#f2917f"
+    "hex": "#f2917f",
+    "ar": "شمام"
    }
   ],
   "isNew": false,
@@ -244,17 +263,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 35,
   "name": {
    "fa": "واکس فیکس ابرو میو",
-   "en": "Miyo Brow Must Go On Shaping Wax"
+   "en": "Miyo Brow Must Go On Shaping Wax",
+   "ar": "شمع تشكيل الحواجب من ميو"
   },
   "description": {
    "fa": "واکس ابرو صورتی برای حالت‌دهی و تثبیت تارها در طول روز.",
-   "en": "A pink shaping wax that keeps brow hairs groomed all day."
+   "en": "A pink shaping wax that keeps brow hairs groomed all day.",
+   "ar": "شمع وردي لتشكيل الحواجب وتثبيت الشعيرات طوال اليوم."
   },
   "colors": [
    {
     "fa": "بی‌رنگ",
     "en": "Clear",
-    "hex": "#f3b4c6"
+    "hex": "#f3b4c6",
+    "ar": "شفاف"
    }
   ],
   "isNew": false,
@@ -272,17 +294,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 44,
   "name": {
    "fa": "پودر ابرو گلدن رز",
-   "en": "Golden Rose Eyebrow Powder"
+   "en": "Golden Rose Eyebrow Powder",
+   "ar": "بودرة حواجب غولدن روز"
   },
   "description": {
    "fa": "پودر ابروی فشرده با رنگ قهوه‌ای طبیعی و پخش آسان.",
-   "en": "A pressed brow powder in a natural brown that blends easily."
+   "en": "A pressed brow powder in a natural brown that blends easily.",
+   "ar": "بودرة حواجب مضغوطة بلون بني طبيعي وتوزيع سهل."
   },
   "colors": [
    {
     "fa": "قهوه‌ای",
     "en": "Brown",
-    "hex": "#8d6a4a"
+    "hex": "#8d6a4a",
+    "ar": "بني"
    }
   ],
   "isNew": false,
@@ -300,11 +325,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 22,
   "name": {
    "fa": "صابون ابرو آپولکا ۱۵ گرمی",
-   "en": "Apollca Eyebrow Styling Soap 15 g"
+   "en": "Apollca Eyebrow Styling Soap 15 g",
+   "ar": "صابون تصفيف الحواجب من أبولكا 15 غ"
   },
   "description": {
    "fa": "صابون حالت‌دهنده ابرو؛ ابرو را بالا و حجیم نگه می‌دارد.",
-   "en": "A styling soap that keeps brows brushed up and full."
+   "en": "A styling soap that keeps brows brushed up and full.",
+   "ar": "صابون لتصفيف الحواجب يحافظ عليها مرفوعة وكثيفة."
   },
   "colors": [],
   "isNew": false,
@@ -322,22 +349,26 @@ export const shopProducts: ShopProduct[] = [
   "stock": 50,
   "name": {
    "fa": "ژل فیکس ابرو بروگلو ان‌وای‌ایکس",
-   "en": "NYX The Brow Glue Instant Brow Styler"
+   "en": "NYX The Brow Glue Instant Brow Styler",
+   "ar": "جل تثبيت الحواجب ذا براو غلو من NYX"
   },
   "description": {
    "fa": "ژل ابروی رنگی با ماندگاری بالا؛ تارها را همان لحظه حالت می‌دهد.",
-   "en": "A tinted brow gel that styles and holds hairs instantly."
+   "en": "A tinted brow gel that styles and holds hairs instantly.",
+   "ar": "جل حواجب ملوّن يصفف الشعيرات ويثبتها فوراً."
   },
   "colors": [
    {
     "fa": "مشکی",
     "en": "Black",
-    "hex": "#2a1f1d"
+    "hex": "#2a1f1d",
+    "ar": "أسود"
    },
    {
     "fa": "قهوه‌ای",
     "en": "Brown",
-    "hex": "#5b3d2e"
+    "hex": "#5b3d2e",
+    "ar": "بني"
    }
   ],
   "isNew": false,
@@ -355,17 +386,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 0,
   "name": {
    "fa": "ژل فیکس ابرو سوپر لاک میبلین",
-   "en": "Maybelline Super Lock Brow Glue"
+   "en": "Maybelline Super Lock Brow Glue",
+   "ar": "جل تثبيت الحواجب سوبر لوك من ميبيلين"
   },
   "description": {
    "fa": "ژل شفاف ابرو برای حالت مشخص و ماندگار تا پایان روز.",
-   "en": "A clear brow gel for defined brows that last through the day."
+   "en": "A clear brow gel for defined brows that last through the day.",
+   "ar": "جل شفاف للحواجب يمنحها شكلاً واضحاً يدوم طوال اليوم."
   },
   "colors": [
    {
     "fa": "شفاف",
     "en": "Clear",
-    "hex": "#e8dff0"
+    "hex": "#e8dff0",
+    "ar": "شفاف"
    }
   ],
   "isNew": false,
@@ -383,17 +417,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 28,
   "name": {
    "fa": "مداد ابرو کوئیک شیپر میبلین",
-   "en": "Maybelline Quick Shaper Brow Pencil"
+   "en": "Maybelline Quick Shaper Brow Pencil",
+   "ar": "قلم حواجب كويك شيبر من ميبيلين"
   },
   "description": {
    "fa": "مداد ابروی نرم با برسک؛ رنگ‌دهی دقیق و حالت طبیعی.",
-   "en": "A soft brow pencil with a spoolie for precise, natural definition."
+   "en": "A soft brow pencil with a spoolie for precise, natural definition.",
+   "ar": "قلم حواجب ناعم مع فرشاة لتحديد دقيق وطبيعي."
   },
   "colors": [
    {
     "fa": "قهوه‌ای روشن",
     "en": "Soft brown",
-    "hex": "#7d6a4f"
+    "hex": "#7d6a4f",
+    "ar": "بني فاتح"
    }
   ],
   "isNew": false,
@@ -411,11 +448,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 19,
   "name": {
    "fa": "ژل فیکس ابرو ۲۴ ساعته درماکل",
-   "en": "Dermacol Eyebrow 24H Fixing Gel"
+   "en": "Dermacol Eyebrow 24H Fixing Gel",
+   "ar": "جل تثبيت الحواجب 24 ساعة من ديرماكول"
   },
   "description": {
    "fa": "ژل فیکس ابرو با ماندگاری بالا و برسک دقیق.",
-   "en": "A long-wear brow fixing gel with a precise brush."
+   "en": "A long-wear brow fixing gel with a precise brush.",
+   "ar": "جل تثبيت للحواجب طويل الثبات مع فرشاة دقيقة."
   },
   "colors": [],
   "isNew": false,
@@ -433,32 +472,38 @@ export const shopProducts: ShopProduct[] = [
   "stock": 38,
   "name": {
    "fa": "رژ لب مخملی لوکسورا – رز",
-   "en": "LUXORA Velvet Lipstick – Rose"
+   "en": "LUXORA Velvet Lipstick – Rose",
+   "ar": "أحمر شفاه مخملي من لوكسورا – وردي"
   },
   "description": {
    "fa": "رژ لب با بافت مخملی و رنگ‌دهی بالا در قاب طلایی.",
-   "en": "Velvet-finish lipstick with rich colour in a gold case."
+   "en": "Velvet-finish lipstick with rich colour in a gold case.",
+   "ar": "أحمر شفاه بلمسة مخملية ولون غني في علبة ذهبية."
   },
   "colors": [
    {
     "fa": "رز",
     "en": "Rose",
-    "hex": "#c8456f"
+    "hex": "#c8456f",
+    "ar": "وردي غامق"
    },
    {
     "fa": "نود",
     "en": "Nude",
-    "hex": "#c98b80"
+    "hex": "#c98b80",
+    "ar": "نيود"
    },
    {
     "fa": "قرمز",
     "en": "Red",
-    "hex": "#b3202f"
+    "hex": "#b3202f",
+    "ar": "أحمر"
    },
    {
     "fa": "توت‌فرنگی",
     "en": "Berry",
-    "hex": "#8a2c55"
+    "hex": "#8a2c55",
+    "ar": "توتي"
    }
   ],
   "isNew": true,
@@ -476,22 +521,26 @@ export const shopProducts: ShopProduct[] = [
   "stock": 26,
   "name": {
    "fa": "رژ لب ساتن لوکسورا – نود",
-   "en": "LUXORA Satin Lipstick – Nude"
+   "en": "LUXORA Satin Lipstick – Nude",
+   "ar": "أحمر شفاه ساتان من لوكسورا – نيود"
   },
   "description": {
    "fa": "رژ لب ساتن با پوشش متوسط و حس نرم؛ مناسب هر روز.",
-   "en": "A satin lipstick with medium coverage and a soft feel for every day."
+   "en": "A satin lipstick with medium coverage and a soft feel for every day.",
+   "ar": "أحمر شفاه ساتان بتغطية متوسطة وملمس ناعم للاستخدام اليومي."
   },
   "colors": [
    {
     "fa": "نود",
     "en": "Nude",
-    "hex": "#c4877b"
+    "hex": "#c4877b",
+    "ar": "نيود"
    },
    {
     "fa": "هلویی",
     "en": "Peach",
-    "hex": "#e39a86"
+    "hex": "#e39a86",
+    "ar": "خوخي"
    }
   ],
   "isNew": false,
@@ -509,22 +558,26 @@ export const shopProducts: ShopProduct[] = [
   "stock": 31,
   "name": {
    "fa": "رژ لب مایع مات لوکسورا – توت",
-   "en": "LUXORA Liquid Matte – Berry"
+   "en": "LUXORA Liquid Matte – Berry",
+   "ar": "أحمر شفاه سائل مطفي من لوكسورا – توتي"
   },
   "description": {
    "fa": "رژ لب مایع مات و سبک که خشک نمی‌شود.",
-   "en": "A light liquid matte that stays comfortable and doesn’t dry out."
+   "en": "A light liquid matte that stays comfortable and doesn’t dry out.",
+   "ar": "أحمر شفاه سائل مطفي خفيف يبقى مريحاً ولا يجفف الشفاه."
   },
   "colors": [
    {
     "fa": "توت",
     "en": "Berry",
-    "hex": "#9d2e5a"
+    "hex": "#9d2e5a",
+    "ar": "توتي"
    },
    {
     "fa": "رز",
     "en": "Rose",
-    "hex": "#c4607a"
+    "hex": "#c4607a",
+    "ar": "وردي غامق"
    }
   ],
   "isNew": false,
@@ -542,17 +595,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 22,
   "name": {
    "fa": "رژ لب مایع مات لوکسورا – کورال",
-   "en": "LUXORA Liquid Matte – Coral"
+   "en": "LUXORA Liquid Matte – Coral",
+   "ar": "أحمر شفاه سائل مطفي من لوكسورا – مرجاني"
   },
   "description": {
    "fa": "رنگ کورال شاداب با ماندگاری بالا.",
-   "en": "A fresh coral shade with long wear."
+   "en": "A fresh coral shade with long wear.",
+   "ar": "درجة مرجانية منعشة بثبات طويل."
   },
   "colors": [
    {
     "fa": "کورال",
     "en": "Coral",
-    "hex": "#e2705f"
+    "hex": "#e2705f",
+    "ar": "مرجاني"
    }
   ],
   "isNew": false,
@@ -570,17 +626,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 45,
   "name": {
    "fa": "برق لب شاین لوکسورا – صورتی",
-   "en": "LUXORA Shine Gloss – Pink"
+   "en": "LUXORA Shine Gloss – Pink",
+   "ar": "ملمّع شفاه شاين من لوكسورا – وردي"
   },
   "description": {
    "fa": "برق لب صورتی با درخشش بالا و بدون چسبندگی.",
-   "en": "A pink gloss with high shine and no stickiness."
+   "en": "A pink gloss with high shine and no stickiness.",
+   "ar": "ملمّع وردي بلمعان عالٍ دون أي التصاق."
   },
   "colors": [
    {
     "fa": "صورتی",
     "en": "Pink",
-    "hex": "#ff8fb8"
+    "hex": "#ff8fb8",
+    "ar": "وردي"
    }
   ],
   "isNew": false,
@@ -598,17 +657,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 0,
   "name": {
    "fa": "برق لب شاین لوکسورا – شفاف",
-   "en": "LUXORA Shine Gloss – Clear"
+   "en": "LUXORA Shine Gloss – Clear",
+   "ar": "ملمّع شفاه شاين من لوكسورا – شفاف"
   },
   "description": {
    "fa": "برق لب شفاف برای لب‌هایی پر و درخشان.",
-   "en": "A clear gloss for fuller, glossier lips."
+   "en": "A clear gloss for fuller, glossier lips.",
+   "ar": "ملمّع شفاف لشفاه أكثر امتلاءً ولمعاناً."
   },
   "colors": [
    {
     "fa": "شفاف",
     "en": "Clear",
-    "hex": "#ffd9e6"
+    "hex": "#ffd9e6",
+    "ar": "شفاف"
    }
   ],
   "isNew": false,
@@ -626,17 +688,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 42,
   "name": {
    "fa": "ریمل حجم‌دهنده لوکسورا – مشکی",
-   "en": "LUXORA Volume Mascara – Black"
+   "en": "LUXORA Volume Mascara – Black",
+   "ar": "ماسكارا الحجم من لوكسورا – أسود"
   },
   "description": {
    "fa": "ریمل حجم‌دهنده با برس انحنادار؛ مژه‌های پرتر بدون گلوله شدن.",
-   "en": "A volumising mascara with a curved brush for fuller lashes without clumps."
+   "en": "A volumising mascara with a curved brush for fuller lashes without clumps.",
+   "ar": "ماسكارا تكثيف بفرشاة منحنية لرموش أكثر كثافة دون تكتل."
   },
   "colors": [
    {
     "fa": "مشکی",
     "en": "Black",
-    "hex": "#1a1415"
+    "hex": "#1a1415",
+    "ar": "أسود"
    }
   ],
   "isNew": true,
@@ -654,17 +719,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 17,
   "name": {
    "fa": "ریمل بلندکننده لوکسورا – قهوه‌ای",
-   "en": "LUXORA Length Mascara – Brown"
+   "en": "LUXORA Length Mascara – Brown",
+   "ar": "ماسكارا الطول من لوكسورا – بني"
   },
   "description": {
    "fa": "ریمل بلندکننده با رنگ قهوه‌ای نرم برای نگاهی طبیعی.",
-   "en": "A lengthening mascara in soft brown for a natural look."
+   "en": "A lengthening mascara in soft brown for a natural look.",
+   "ar": "ماسكارا تطويل بلون بني ناعم لإطلالة طبيعية."
   },
   "colors": [
    {
     "fa": "قهوه‌ای",
     "en": "Brown",
-    "hex": "#4a3028"
+    "hex": "#4a3028",
+    "ar": "بني"
    }
   ],
   "isNew": false,
@@ -682,17 +750,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 55,
   "name": {
    "fa": "مداد چشم ژله‌ای لوکسورا – مشکی",
-   "en": "LUXORA Gel Eyeliner Pencil – Black"
+   "en": "LUXORA Gel Eyeliner Pencil – Black",
+   "ar": "قلم كحل جل من لوكسورا – أسود"
   },
   "description": {
    "fa": "مداد چشم نرم با خط مشکی غلیظ و ضدلک.",
-   "en": "A soft gel eyeliner pencil with a deep, smudge-resistant line."
+   "en": "A soft gel eyeliner pencil with a deep, smudge-resistant line.",
+   "ar": "قلم كحل جل ناعم بخط أسود عميق ومقاوم للتلطخ."
   },
   "colors": [
    {
     "fa": "مشکی",
     "en": "Black",
-    "hex": "#1d1517"
+    "hex": "#1d1517",
+    "ar": "أسود"
    }
   ],
   "isNew": false,
@@ -710,17 +781,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 33,
   "name": {
    "fa": "مداد چشم لوکسورا – قهوه‌ای",
-   "en": "LUXORA Eyeliner Pencil – Brown"
+   "en": "LUXORA Eyeliner Pencil – Brown",
+   "ar": "قلم كحل من لوكسورا – بني"
   },
   "description": {
    "fa": "مداد چشم قهوه‌ای برای خط ملایم روزانه.",
-   "en": "A brown pencil for a soft everyday line."
+   "en": "A brown pencil for a soft everyday line.",
+   "ar": "قلم بني لخط ناعم للاستخدام اليومي."
   },
   "colors": [
    {
     "fa": "قهوه‌ای",
     "en": "Brown",
-    "hex": "#6b4636"
+    "hex": "#6b4636",
+    "ar": "بني"
    }
   ],
   "isNew": false,
@@ -738,11 +812,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 20,
   "name": {
    "fa": "پالت سایه نود لوکسورا ۱۲ رنگ",
-   "en": "LUXORA Nude Eyeshadow Palette – 12 shades"
+   "en": "LUXORA Nude Eyeshadow Palette – 12 shades",
+   "ar": "باليت ظلال نيود من لوكسورا – 12 درجة"
   },
   "description": {
    "fa": "۱۲ رنگ مات و شیمر نود برای آرایش روز تا شب.",
-   "en": "Twelve matte and shimmer neutrals for day-to-night looks."
+   "en": "Twelve matte and shimmer neutrals for day-to-night looks.",
+   "ar": "اثنتا عشرة درجة محايدة مطفية ولامعة لإطلالات من النهار إلى المساء."
   },
   "colors": [],
   "isNew": true,
@@ -760,11 +836,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 14,
   "name": {
    "fa": "پالت سایه رزی لوکسورا ۹ رنگ",
-   "en": "LUXORA Rosy Eyeshadow Palette – 9 shades"
+   "en": "LUXORA Rosy Eyeshadow Palette – 9 shades",
+   "ar": "باليت ظلال وردية من لوكسورا – 9 درجات"
   },
   "description": {
    "fa": "رنگ‌های صورتی و رزگلد برای چشم‌هایی شاد و درخشان.",
-   "en": "Pink and rose-gold tones for bright, glowing eyes."
+   "en": "Pink and rose-gold tones for bright, glowing eyes.",
+   "ar": "درجات الوردي والذهبي الوردي لعيون مشرقة ومتوهجة."
   },
   "colors": [],
   "isNew": false,
@@ -782,27 +860,32 @@ export const shopProducts: ShopProduct[] = [
   "stock": 29,
   "name": {
    "fa": "کرم پودر مایع لوکسورا – آیوری",
-   "en": "LUXORA Liquid Foundation – Ivory"
+   "en": "LUXORA Liquid Foundation – Ivory",
+   "ar": "كريم أساس سائل من لوكسورا – عاجي"
   },
   "description": {
    "fa": "کرم پودر با پوشش متوسط تا زیاد و پایان طبیعی.",
-   "en": "A medium-to-full coverage foundation with a natural finish."
+   "en": "A medium-to-full coverage foundation with a natural finish.",
+   "ar": "كريم أساس بتغطية متوسطة إلى كاملة ولمسة نهائية طبيعية."
   },
   "colors": [
    {
     "fa": "آیوری",
     "en": "Ivory",
-    "hex": "#f6d5bf"
+    "hex": "#f6d5bf",
+    "ar": "عاجي"
    },
    {
     "fa": "بژ",
     "en": "Beige",
-    "hex": "#e8b896"
+    "hex": "#e8b896",
+    "ar": "بيج"
    },
    {
     "fa": "کارامل",
     "en": "Caramel",
-    "hex": "#c48b63"
+    "hex": "#c48b63",
+    "ar": "كراميل"
    }
   ],
   "isNew": false,
@@ -820,22 +903,26 @@ export const shopProducts: ShopProduct[] = [
   "stock": 15,
   "name": {
    "fa": "کرم پودر مایع لوکسورا – بژ",
-   "en": "LUXORA Liquid Foundation – Beige"
+   "en": "LUXORA Liquid Foundation – Beige",
+   "ar": "كريم أساس سائل من لوكسورا – بيج"
   },
   "description": {
    "fa": "کرم پودر سبک که روی پوست راحت می‌نشیند.",
-   "en": "A light foundation that sits comfortably on skin."
+   "en": "A light foundation that sits comfortably on skin.",
+   "ar": "كريم أساس خفيف يستقر براحة على البشرة."
   },
   "colors": [
    {
     "fa": "بژ",
     "en": "Beige",
-    "hex": "#e8b896"
+    "hex": "#e8b896",
+    "ar": "بيج"
    },
    {
     "fa": "کارامل",
     "en": "Caramel",
-    "hex": "#c48b63"
+    "hex": "#c48b63",
+    "ar": "كراميل"
    }
   ],
   "isNew": false,
@@ -853,22 +940,26 @@ export const shopProducts: ShopProduct[] = [
   "stock": 48,
   "name": {
    "fa": "کانسیلر فول‌کاور لوکسورا",
-   "en": "LUXORA Full Cover Concealer"
+   "en": "LUXORA Full Cover Concealer",
+   "ar": "كونسيلر بتغطية كاملة من لوكسورا"
   },
   "description": {
    "fa": "کانسیلر با پوشش کامل برای لکه‌ها و گودی زیر چشم.",
-   "en": "A full-coverage concealer for blemishes and dark circles."
+   "en": "A full-coverage concealer for blemishes and dark circles.",
+   "ar": "كونسيلر بتغطية كاملة للشوائب والهالات السوداء."
   },
   "colors": [
    {
     "fa": "روشن",
     "en": "Light",
-    "hex": "#f4d6c0"
+    "hex": "#f4d6c0",
+    "ar": "فاتح"
    },
    {
     "fa": "متوسط",
     "en": "Medium",
-    "hex": "#e2b392"
+    "hex": "#e2b392",
+    "ar": "متوسط"
    }
   ],
   "isNew": false,
@@ -886,17 +977,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 21,
   "name": {
    "fa": "پودر فشرده شفاف لوکسورا",
-   "en": "LUXORA Translucent Pressed Powder"
+   "en": "LUXORA Translucent Pressed Powder",
+   "ar": "بودرة مضغوطة شفافة من لوكسورا"
   },
   "description": {
    "fa": "پودر فشرده برای تثبیت آرایش و کنترل براقی.",
-   "en": "A pressed powder that sets makeup and controls shine."
+   "en": "A pressed powder that sets makeup and controls shine.",
+   "ar": "بودرة مضغوطة تثبّت المكياج وتتحكم في اللمعان."
   },
   "colors": [
    {
     "fa": "شفاف",
     "en": "Translucent",
-    "hex": "#f7dfcf"
+    "hex": "#f7dfcf",
+    "ar": "شفاف"
    }
   ],
   "isNew": false,
@@ -914,22 +1008,26 @@ export const shopProducts: ShopProduct[] = [
   "stock": 36,
   "name": {
    "fa": "رژگونه ابریشمی لوکسورا – هلویی",
-   "en": "LUXORA Silk Blush – Peach"
+   "en": "LUXORA Silk Blush – Peach",
+   "ar": "أحمر خدود حريري من لوكسورا – خوخي"
   },
   "description": {
    "fa": "رژگونه پودری با رنگ هلویی و پخش یکنواخت.",
-   "en": "A powder blush in peach that blends evenly."
+   "en": "A powder blush in peach that blends evenly.",
+   "ar": "أحمر خدود بودرة بلون خوخي يمتزج بتجانس."
   },
   "colors": [
    {
     "fa": "هلویی",
     "en": "Peach",
-    "hex": "#f2907e"
+    "hex": "#f2907e",
+    "ar": "خوخي"
    },
    {
     "fa": "صورتی",
     "en": "Pink",
-    "hex": "#ee7fa4"
+    "hex": "#ee7fa4",
+    "ar": "وردي"
    }
   ],
   "isNew": true,
@@ -947,17 +1045,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 27,
   "name": {
    "fa": "رژگونه ابریشمی لوکسورا – رز",
-   "en": "LUXORA Silk Blush – Rose"
+   "en": "LUXORA Silk Blush – Rose",
+   "ar": "أحمر خدود حريري من لوكسورا – وردي"
   },
   "description": {
    "fa": "رژگونه رز برای گونه‌هایی شاداب.",
-   "en": "A rose blush for fresh, healthy cheeks."
+   "en": "A rose blush for fresh, healthy cheeks.",
+   "ar": "أحمر خدود وردي لوجنات منتعشة وصحية."
   },
   "colors": [
    {
     "fa": "رز",
     "en": "Rose",
-    "hex": "#e0668f"
+    "hex": "#e0668f",
+    "ar": "وردي غامق"
    }
   ],
   "isNew": false,
@@ -975,17 +1076,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 24,
   "name": {
    "fa": "هایلایتر گلو لوکسورا",
-   "en": "LUXORA Glow Highlighter"
+   "en": "LUXORA Glow Highlighter",
+   "ar": "هايلايتر غلو من لوكسورا"
   },
   "description": {
    "fa": "هایلایتر شیمر ظریف برای درخششی نرم روی گونه و بینی.",
-   "en": "A fine shimmer highlighter for a soft glow on cheeks and nose."
+   "en": "A fine shimmer highlighter for a soft glow on cheeks and nose.",
+   "ar": "هايلايتر بلمعة ناعمة لتوهج هادئ على الوجنتين والأنف."
   },
   "colors": [
    {
     "fa": "شامپاین",
     "en": "Champagne",
-    "hex": "#f6d9a8"
+    "hex": "#f6d9a8",
+    "ar": "شامبانيا"
    }
   ],
   "isNew": false,
@@ -1003,11 +1107,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 32,
   "name": {
    "fa": "براش پودر صورت لوکسورا",
-   "en": "LUXORA Face Powder Brush"
+   "en": "LUXORA Face Powder Brush",
+   "ar": "فرشاة بودرة الوجه من لوكسورا"
   },
   "description": {
    "fa": "براش پرپشت و نرم برای پخش یکدست پودر.",
-   "en": "A full, soft brush for even powder application."
+   "en": "A full, soft brush for even powder application.",
+   "ar": "فرشاة كثيفة وناعمة لتوزيع البودرة بتجانس."
   },
   "colors": [],
   "isNew": false,
@@ -1025,11 +1131,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 40,
   "name": {
    "fa": "براش رژگونه لوکسورا",
-   "en": "LUXORA Blush Brush"
+   "en": "LUXORA Blush Brush",
+   "ar": "فرشاة أحمر الخدود من لوكسورا"
   },
   "description": {
    "fa": "براش گرد و نرم مخصوص رژگونه.",
-   "en": "A round, soft brush made for blush."
+   "en": "A round, soft brush made for blush.",
+   "ar": "فرشاة مستديرة وناعمة مصممة لأحمر الخدود."
   },
   "colors": [],
   "isNew": false,
@@ -1047,11 +1155,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 26,
   "name": {
    "fa": "براش کانتور اریب لوکسورا",
-   "en": "LUXORA Angled Contour Brush"
+   "en": "LUXORA Angled Contour Brush",
+   "ar": "فرشاة كونتور مائلة من لوكسورا"
   },
   "description": {
    "fa": "براش اریب برای کانتور و مدل‌دهی صورت.",
-   "en": "An angled brush for contouring and shaping."
+   "en": "An angled brush for contouring and shaping.",
+   "ar": "فرشاة مائلة للكونتور ونحت ملامح الوجه."
   },
   "colors": [],
   "isNew": false,
@@ -1069,22 +1179,26 @@ export const shopProducts: ShopProduct[] = [
   "stock": 19,
   "name": {
    "fa": "ست براش آرایشی ۵ عددی لوکسورا",
-   "en": "LUXORA 5-Piece Makeup Brush Set"
+   "en": "LUXORA 5-Piece Makeup Brush Set",
+   "ar": "طقم فرش مكياج من 5 قطع من لوكسورا"
   },
   "description": {
    "fa": "ست ۵ تکه شامل براش پودر، رژگونه، سایه و ابرو.",
-   "en": "Five brushes for powder, blush, shadow and brows."
+   "en": "Five brushes for powder, blush, shadow and brows.",
+   "ar": "خمس فرش للبودرة وأحمر الخدود والظلال والحواجب."
   },
   "colors": [
    {
     "fa": "صورتی",
     "en": "Pink",
-    "hex": "#ff7bad"
+    "hex": "#ff7bad",
+    "ar": "وردي"
    },
    {
     "fa": "رزگلد",
     "en": "Rose gold",
-    "hex": "#d8957f"
+    "hex": "#d8957f",
+    "ar": "ذهبي وردي"
    }
   ],
   "isNew": false,
@@ -1104,17 +1218,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 70,
   "name": {
    "fa": "پد آرایشی دوتایی لوکسورا",
-   "en": "LUXORA Beauty Sponge Duo"
+   "en": "LUXORA Beauty Sponge Duo",
+   "ar": "طقم إسفنجتين للمكياج من لوكسورا"
   },
   "description": {
    "fa": "دو اسفنج قطره‌ای نرم برای کرم پودر و کانسیلر.",
-   "en": "Two soft teardrop sponges for foundation and concealer."
+   "en": "Two soft teardrop sponges for foundation and concealer.",
+   "ar": "إسفنجتان ناعمتان على شكل قطرة لكريم الأساس والكونسيلر."
   },
   "colors": [
    {
     "fa": "صورتی",
     "en": "Pink",
-    "hex": "#ff8fb8"
+    "hex": "#ff8fb8",
+    "ar": "وردي"
    }
   ],
   "isNew": false,
@@ -1132,11 +1249,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 41,
   "name": {
    "fa": "پد آرایشی سه‌تایی لوکسورا",
-   "en": "LUXORA Beauty Sponge Trio"
+   "en": "LUXORA Beauty Sponge Trio",
+   "ar": "طقم ثلاث إسفنجات للمكياج من لوكسورا"
   },
   "description": {
    "fa": "سه اسفنج رنگی؛ آبی‌دوست و سبک.",
-   "en": "A colourful trio of lightweight sponges."
+   "en": "A colourful trio of lightweight sponges.",
+   "ar": "ثلاث إسفنجات ملونة وخفيفة الوزن."
   },
   "colors": [],
   "isNew": false,
@@ -1154,11 +1273,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 23,
   "name": {
    "fa": "کرم آبرسان صورت لوکسورا",
-   "en": "LUXORA Hydra Face Cream"
+   "en": "LUXORA Hydra Face Cream",
+   "ar": "كريم الوجه المرطب هيدرا من لوكسورا"
   },
   "description": {
    "fa": "کرم آبرسان سبک برای پوست نرم و شاداب.",
-   "en": "A light hydrating cream for soft, fresh skin."
+   "en": "A light hydrating cream for soft, fresh skin.",
+   "ar": "كريم مرطب خفيف لبشرة ناعمة ومنتعشة."
   },
   "colors": [],
   "isNew": false,
@@ -1176,11 +1297,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 16,
   "name": {
    "fa": "کرم شب ترمیم‌کننده لوکسورا",
-   "en": "LUXORA Night Repair Cream"
+   "en": "LUXORA Night Repair Cream",
+   "ar": "كريم الليل المجدِّد من لوكسورا"
   },
   "description": {
    "fa": "کرم شب غنی برای مراقبت هنگام خواب.",
-   "en": "A rich night cream for overnight care."
+   "en": "A rich night cream for overnight care.",
+   "ar": "كريم ليلي غني للعناية أثناء النوم."
   },
   "colors": [],
   "isNew": false,
@@ -1198,11 +1321,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 34,
   "name": {
    "fa": "سرم ویتامین سی لوکسورا",
-   "en": "LUXORA Glow Vitamin C Serum"
+   "en": "LUXORA Glow Vitamin C Serum",
+   "ar": "سيروم فيتامين سي غلو من لوكسورا"
   },
   "description": {
    "fa": "سرم روشن‌کننده برای پوستی با درخشش بیشتر.",
-   "en": "A brightening serum for a more radiant complexion."
+   "en": "A brightening serum for a more radiant complexion.",
+   "ar": "سيروم مفتّح لبشرة أكثر إشراقاً."
   },
   "colors": [],
   "isNew": true,
@@ -1220,11 +1345,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 21,
   "name": {
    "fa": "سرم هیالورونیک لوکسورا",
-   "en": "LUXORA Hyaluronic Serum"
+   "en": "LUXORA Hyaluronic Serum",
+   "ar": "سيروم الهيالورونيك من لوكسورا"
   },
   "description": {
    "fa": "سرم آبرسان با لایه‌ی سبک.",
-   "en": "A lightweight hydrating serum."
+   "en": "A lightweight hydrating serum.",
+   "ar": "سيروم مرطب بتركيبة خفيفة."
   },
   "colors": [],
   "isNew": false,
@@ -1242,11 +1369,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 52,
   "name": {
    "fa": "ضدآفتاب روزانه لوکسورا SPF50",
-   "en": "LUXORA Daily Sunscreen SPF50"
+   "en": "LUXORA Daily Sunscreen SPF50",
+   "ar": "واقي الشمس اليومي SPF50 من لوكسورا"
   },
   "description": {
    "fa": "ضدآفتاب سبک بدون جای سفیدی.",
-   "en": "A light sunscreen with no white cast."
+   "en": "A light sunscreen with no white cast.",
+   "ar": "واقي شمس خفيف دون أثر أبيض."
   },
   "colors": [],
   "isNew": false,
@@ -1264,11 +1393,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 37,
   "name": {
    "fa": "ژل شستشوی ملایم لوکسورا",
-   "en": "LUXORA Gentle Cleanser"
+   "en": "LUXORA Gentle Cleanser",
+   "ar": "غسول الوجه اللطيف من لوكسورا"
   },
   "description": {
    "fa": "ژل شستشوی صورت با فرمول ملایم.",
-   "en": "A face cleanser with a gentle formula."
+   "en": "A face cleanser with a gentle formula.",
+   "ar": "غسول للوجه بتركيبة لطيفة."
   },
   "colors": [],
   "isNew": false,
@@ -1286,17 +1417,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 60,
   "name": {
    "fa": "لاک ژله‌ای لوکسورا – صورتی",
-   "en": "LUXORA Gel Nail Polish – Pink"
+   "en": "LUXORA Gel Nail Polish – Pink",
+   "ar": "طلاء أظافر جل من لوكسورا – وردي"
   },
   "description": {
    "fa": "لاک با براقیت ژله‌ای و ماندگاری بالا.",
-   "en": "A gel-effect polish with high shine and long wear."
+   "en": "A gel-effect polish with high shine and long wear.",
+   "ar": "طلاء بتأثير الجل بلمعان عالٍ وثبات طويل."
   },
   "colors": [
    {
     "fa": "صورتی",
     "en": "Pink",
-    "hex": "#ee5f96"
+    "hex": "#ee5f96",
+    "ar": "وردي"
    }
   ],
   "isNew": false,
@@ -1314,17 +1448,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 48,
   "name": {
    "fa": "لاک ژله‌ای لوکسورا – قرمز",
-   "en": "LUXORA Gel Nail Polish – Red"
+   "en": "LUXORA Gel Nail Polish – Red",
+   "ar": "طلاء أظافر جل من لوكسورا – أحمر"
   },
   "description": {
    "fa": "قرمز کلاسیک با پوشش کامل.",
-   "en": "Classic red with full coverage."
+   "en": "Classic red with full coverage.",
+   "ar": "أحمر كلاسيكي بتغطية كاملة."
   },
   "colors": [
    {
     "fa": "قرمز",
     "en": "Red",
-    "hex": "#c0232f"
+    "hex": "#c0232f",
+    "ar": "أحمر"
    }
   ],
   "isNew": false,
@@ -1342,17 +1479,20 @@ export const shopProducts: ShopProduct[] = [
   "stock": 29,
   "name": {
    "fa": "لاک ژله‌ای لوکسورا – نود",
-   "en": "LUXORA Gel Nail Polish – Nude"
+   "en": "LUXORA Gel Nail Polish – Nude",
+   "ar": "طلاء أظافر جل من لوكسورا – نيود"
   },
   "description": {
    "fa": "نود لطیف برای ناخن‌های مرتب.",
-   "en": "A soft nude for tidy, polished nails."
+   "en": "A soft nude for tidy, polished nails.",
+   "ar": "درجة نيود ناعمة لأظافر مرتبة وأنيقة."
   },
   "colors": [
    {
     "fa": "نود",
     "en": "Nude",
-    "hex": "#d9a79a"
+    "hex": "#d9a79a",
+    "ar": "نيود"
    }
   ],
   "isNew": false,
@@ -1370,11 +1510,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 13,
   "name": {
    "fa": "عطر ادوپرفیوم رز لوکسورا",
-   "en": "LUXORA Eau de Parfum – Rose"
+   "en": "LUXORA Eau de Parfum – Rose",
+   "ar": "عطر أو دو بارفان من لوكسورا – ورد"
   },
   "description": {
    "fa": "رایحه‌ی گلی و گرم با ته‌مایه‌ی وانیل.",
-   "en": "A floral, warm scent with a vanilla base."
+   "en": "A floral, warm scent with a vanilla base.",
+   "ar": "رائحة زهرية دافئة بقاعدة من الفانيلا."
   },
   "colors": [],
   "isNew": true,
@@ -1392,11 +1534,13 @@ export const shopProducts: ShopProduct[] = [
   "stock": 9,
   "name": {
    "fa": "عطر ادوپرفیوم بلاش لوکسورا",
-   "en": "LUXORA Eau de Parfum – Blush"
+   "en": "LUXORA Eau de Parfum – Blush",
+   "ar": "عطر أو دو بارفان من لوكسورا – بلاش"
   },
   "description": {
    "fa": "رایحه‌ی میوه‌ای و ملایم برای هر روز.",
-   "en": "A soft fruity scent for everyday wear."
+   "en": "A soft fruity scent for everyday wear.",
+   "ar": "رائحة فاكهية ناعمة للاستخدام اليومي."
   },
   "colors": [],
   "isNew": false,

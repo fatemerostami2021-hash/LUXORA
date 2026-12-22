@@ -14,13 +14,13 @@
   --hair-a: #ff9ec7; --hair-b: #ffd6a0;
   --logo-a: #ff7fb0; --logo-b: #c2185b; --logo-bg: #ffffff; --logo-skin-a: #ffe6d6; --logo-skin-b: #f8c9b4;
   --logo-ink: #3a1526; --logo-lip: #d93d7a; --logo-spark: #e8a33d;
-  --font-sans: "Inter Variable", "Vazirmatn Variable", system-ui, sans-serif;
-  --font-display: "Cormorant Garamond Variable", "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Estedad", system-ui, sans-serif;
+  --font-display: "Playfair Display Variable", "Times New Roman", serif;
   --story-a: #fff4ea; --story-b: #f6dcc8; --story-c: #e8c0aa;
   --checker-a: rgba(209, 46, 114, .035); --checker-b: rgba(232, 163, 61, .025);
   --hdr-h: 4.5rem;
 }
-html[dir="rtl"] { --font-sans: "Vazirmatn Variable", "Inter Variable", system-ui, sans-serif; --font-display: "Vazirmatn Variable", "Inter Variable", system-ui, sans-serif; }
+html[dir="rtl"] { --font-sans: "Estedad", "Plus Jakarta Sans Variable", system-ui, sans-serif; --font-display: "Estedad", "Plus Jakarta Sans Variable", system-ui, sans-serif; }
 html { color-scheme: light; scroll-behavior: smooth; overflow-x: clip; max-width: 100%; -webkit-text-size-adjust: 100%; }
 html.menu-open { overflow: hidden; }
 body { background-color: var(--bg); background-image: linear-gradient(45deg, var(--checker-a) 25%, transparent 25%, transparent 75%, var(--checker-a) 75%), linear-gradient(45deg, var(--checker-b) 25%, transparent 25%, transparent 75%, var(--checker-b) 75%); background-position: 0 0, 10px 10px; background-size: 20px 20px; color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; max-width: 100%; -webkit-tap-highlight-color: transparent; }
@@ -317,3 +317,26 @@ html[dir="rtl"] .sf-h1 { font-family: var(--font-sans); font-weight: 900; letter
 .sf-card .btn-primary { transition: transform .2s, box-shadow .2s; }
 details > summary::-webkit-details-marker { display: none; }
 input[type="search"]::-webkit-search-cancel-button { display: none; }
+
+/* ---- Bottom bar, toast, cart bump, chat offset ---- */
+body { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+.chat-widget { bottom: calc(5.6rem + env(safe-area-inset-bottom)) !important; }
+html.menu-open .luxora-bar { display: none; }
+@keyframes lx-bump { 0% { transform: scale(1); } 35% { transform: scale(1.35) rotate(-8deg); } 70% { transform: scale(.95) rotate(4deg); } 100% { transform: scale(1); } }
+.lx-bump { animation: lx-bump .6s cubic-bezier(.2,.9,.3,1.4); }
+@keyframes lx-rise { from { transform: translateY(14px) scale(.96); } to { transform: none; } }
+.lx-toast, .lx-pop { animation: lx-rise .35s cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion: reduce) { .lx-bump, .lx-toast, .lx-pop { animation: none; } }
+
+/* ---- Product card motion ---- */
+.sf-card { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; position: relative; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .3s; will-change: transform; }
+.sf-card[data-phase="pre"] { transform: translateY(34px) scale(.96); transition: none; }
+.sf-card[data-phase="in"] { animation: sf-in .7s cubic-bezier(.2,.9,.25,1) backwards; }
+@keyframes sf-in { from { transform: translateY(34px) scale(.96); } to { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); } }
+.sf-card:hover { box-shadow: 0 22px 44px -18px rgba(209,46,114,.45); transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-8px); }
+.sf-card img { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.sf-card:hover img { transform: scale(1.09) rotate(-1.5deg); }
+.sf-shine { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(260px circle at var(--mx) var(--my), rgba(255,255,255,.55), transparent 60%); mix-blend-mode: soft-light; }
+.sf-card:hover .sf-shine { opacity: 1; }
+.sf-incart { background: var(--fg) !important; box-shadow: none !important; }
+@media (prefers-reduced-motion: reduce) { .sf-card, .sf-card img { transition: none; animation: none !important; transform: none !important; } }

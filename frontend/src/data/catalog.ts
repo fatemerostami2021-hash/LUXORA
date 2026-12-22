@@ -17,6 +17,6 @@ export const catalog: Product[] = shopProducts.map((p) => ({
   category: Math.max(0, shopCategories.findIndex((c) => c.id === p.category)),
   price: p.price,
   stock: p.stock,
-  name: { en: p.name.en, fa: p.name.fa, ar: p.name.en },
-  description: { en: p.description.en, fa: p.description.fa, ar: p.description.en },
+  name: { en: p.name.en, fa: p.name.fa, ar: p.name.ar },
+  description: { en: p.description.en, fa: p.description.fa, ar: p.description.ar },
 }));

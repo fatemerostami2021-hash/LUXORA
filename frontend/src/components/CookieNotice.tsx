@@ -12,7 +12,7 @@ export default function CookieNotice({ locale }: { locale: Locale }) {
   if (!show) return null;
   const close = (v: string) => { try { localStorage.setItem("luxora_cookie", v); } catch { /* ignore */ } setShow(false); };
   return (
-    <div role="region" aria-label="Cookies" className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-2xl rounded-2xl border border-line bg-surface p-4 shadow-[var(--shadow)] sm:bottom-5">
+    <div role="region" aria-label="Cookies" className="fixed inset-x-3 bottom-[5.6rem] z-[60] mx-auto max-w-2xl rounded-2xl border border-line bg-surface p-4 shadow-[var(--shadow)] ">
       <p className="text-sm leading-6 text-fg">{t.text} <Link href={`/${locale}/about`} className="font-bold text-accent underline">{t.more}</Link></p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" onClick={() => close("essential")} className="btn-ghost !h-10 flex-1 justify-center !px-4 text-sm">{t.decline}</button>

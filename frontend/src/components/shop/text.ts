@@ -45,7 +45,7 @@ export const SHOP_TEXT: Record<Locale, ShopText> = {
   },
   ar: {
     storeName: "المتجر", heroTitle: "المتجر", heroText: "أحمر شفاه ومكياج العيون والحواجب وفرش وعناية بالبشرة. ابحثي بسرعة وضيّقي النتائج بالفلاتر.",
-    searchPlaceholder: "عمّ تبحثين؟ أحمر شفاه، ماسكارا، فرشاة، سيروم…", searchBtn: "بحث", trending: "عمليات البحث الشائعة", trendingItems: ["Lipstick", "Brow gel", "Palette", "Brush", "Serum", "Mascara"],
+    searchPlaceholder: "عمّ تبحثين؟ أحمر شفاه، ماسكارا، فرشاة، سيروم…", searchBtn: "بحث", trending: "عمليات البحث الشائعة", trendingItems: ["أحمر شفاه", "جل الحواجب", "باليت", "فرشاة", "سيروم", "ماسكارا"],
     suggestions: "اقتراحات", noSuggestions: "لا يوجد منتج بهذا الاسم.", categories: "الفئات", allCategories: "الكل", deals: "عروض خاصة", dealsAll: "عرض كل العروض", bestsellers: "الأكثر مبيعاً", newest: "جديد المتجر", viewAll: "عرض الكل",
     results: (n) => `${n} منتج`, sortBy: "ترتيب حسب", sorts: { relevant: "الأكثر صلة", popular: "الأكثر مبيعاً", new: "الأحدث", cheap: "السعر: من الأقل", expensive: "السعر: من الأعلى", rating: "الأعلى تقييماً", discount: "أكبر خصم" },
     filters: "الفلاتر", filtersTitle: "تصفية المنتجات", clearAll: "مسح كل الفلاتر", apply: (n) => `عرض ${n} منتج`,
