@@ -52,10 +52,10 @@ export default function ProductView({ id, locale }: { id: string; locale: Locale
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-5 sm:py-10">
-      <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs text-muted sm:text-sm">
+      <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-[.9rem] text-muted sm:text-base">
         <Link href={`/${locale}`} className="hover:text-accent">{t.home}</Link><span aria-hidden="true">›</span>
         <Link href={`/${locale}?cat=${p.category}#store`} className="hover:text-accent">{catLabel(p.category, locale)}</Link><span aria-hidden="true">›</span>
-        <span className="line-clamp-1 font-semibold text-fg">{nameOf(p, locale)}</span>
+        <span className="line-clamp-1 font-bold text-fg">{nameOf(p, locale)}</span>
       </nav>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
@@ -64,8 +64,8 @@ export default function ProductView({ id, locale }: { id: string; locale: Locale
           <div className="relative overflow-hidden rounded-3xl border border-line bg-[var(--accent-soft)]" onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 }); }} onMouseLeave={() => setZoom(null)}>
             <Image src={imgOf(p, img)} alt={nameOf(p, locale)} width={720} height={720} sizes="(min-width:1024px) 46vw, 100vw" priority className="aspect-square h-full w-full object-cover transition-transform duration-200"
               style={zoom ? { transform: "scale(1.9)", transformOrigin: `${zoom.x}% ${zoom.y}%`, cursor: "zoom-in" } : undefined} />
-            {off > 0 && <span className="absolute start-3 top-3 rounded-xl bg-[#e11d63] px-3 py-1.5 text-sm font-extrabold text-white">{fmtNum(off, locale)}% {t.off}</span>}
-            {out && <span className="absolute inset-x-0 bottom-0 bg-black/55 py-2 text-center text-sm font-bold text-white">{t.outOfStock}</span>}
+            {off > 0 && <span className="absolute start-3 top-3 rounded-xl bg-[#e11d63] px-3 py-1.5 text-base font-extrabold text-white">{fmtNum(off, locale)}% {t.off}</span>}
+            {out && <span className="absolute inset-x-0 bottom-0 bg-black/55 py-2 text-center text-base font-bold text-white">{t.outOfStock}</span>}
           </div>
           <div className="mt-3 flex items-center gap-3">
             {([1, 2] as const).map((n) => (
@@ -73,21 +73,21 @@ export default function ProductView({ id, locale }: { id: string; locale: Locale
                 <Image src={imgOf(p, n)} alt="" width={160} height={160} className="h-full w-full object-cover" />
               </button>
             ))}
-            <p className="ms-auto hidden text-xs text-muted lg:block">{t.zoomHint}</p>
+            <p className="ms-auto hidden text-[.9rem] text-muted lg:block">{t.zoomHint}</p>
           </div>
         </div>
 
         {/* buy box */}
         <div>
-          <p className="text-sm font-bold text-accent" dir="ltr" style={{ textAlign: locale === "en" ? "left" : "right" }}>{p.brand}</p>
+          <p className="text-base font-bold text-accent" dir="ltr" style={{ textAlign: locale === "en" ? "left" : "right" }}>{p.brand}</p>
           <h1 className="mt-1 text-2xl font-extrabold leading-9 text-fg sm:text-3xl" style={{ fontFamily: "var(--font-sans)" }}>{nameOf(p, locale)}</h1>
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-base text-muted">
             <Stars value={p.rating} locale={locale} /><span>{fmtNum(p.ratingCount, locale)} {t.reviews}</span><span>{fmtNum(p.sold, locale)} {t.sold}</span>
           </div>
 
           {p.colors.length > 0 && (
             <div className="mt-6">
-              <p className="text-sm font-extrabold text-fg">{t.shade}: <span className="font-semibold text-muted">{cur[locale]}</span></p>
+              <p className="text-base font-extrabold text-fg">{t.shade}: <span className="font-bold text-muted">{cur[locale]}</span></p>
               <div className="mt-3 flex flex-wrap gap-3">
                 {p.colors.map((c, i) => <button key={c.en} type="button" onClick={() => setColor(i)} aria-label={c[locale]} aria-pressed={color === i} className={`h-10 w-10 rounded-full border-2 p-0.5 ${color === i ? "border-[var(--accent)]" : "border-line"}`}><span className="block h-full w-full rounded-full border border-black/10" style={{ background: c.hex }} /></button>)}
               </div>
@@ -97,12 +97,12 @@ export default function ProductView({ id, locale }: { id: string; locale: Locale
           <div className="mt-6 rounded-3xl border border-line bg-surface p-5 shadow-[var(--shadow)]">
             <div className="flex items-end justify-between gap-3" dir="ltr">
               <div>
-                {off > 0 && p.oldPrice ? <p className="text-sm text-muted line-through">{fmtPrice(p.oldPrice)}</p> : null}
-                <p className="text-3xl font-extrabold text-fg">{fmtPrice(p.price)} <span className="text-sm font-bold text-muted">USD</span></p>
+                {off > 0 && p.oldPrice ? <p className="text-base text-muted line-through">{fmtPrice(p.oldPrice)}</p> : null}
+                <p className="text-3xl font-extrabold text-fg">{fmtPrice(p.price)} <span className="text-base font-bold text-muted">USD</span></p>
               </div>
-              {off > 0 && <span className="rounded-xl bg-[#e11d63] px-3 py-1.5 text-sm font-extrabold text-white">{fmtNum(off, locale)}%</span>}
+              {off > 0 && <span className="rounded-xl bg-[#e11d63] px-3 py-1.5 text-base font-extrabold text-white">{fmtNum(off, locale)}%</span>}
             </div>
-            {!out && p.stock <= 5 && <p className="mt-3 text-sm font-bold text-[#d1245c]">{t.lastOnes(p.stock)}</p>}
+            {!out && p.stock <= 5 && <p className="mt-3 text-base font-bold text-[#d1245c]">{t.lastOnes(p.stock)}</p>}
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <div className="flex h-12 items-center rounded-full border border-line" role="group" aria-label={t.qty}>
                 <button type="button" className="h-12 w-12 text-xl" aria-label="−" onClick={() => setQty((q) => Math.max(1, q - 1))}>−</button>
@@ -111,12 +111,12 @@ export default function ProductView({ id, locale }: { id: string; locale: Locale
               </div>
               <button type="button" onClick={add} disabled={out} className="btn-primary !h-12 flex-1 justify-center text-base disabled:cursor-not-allowed disabled:opacity-50">{out ? t.outOfStock : added ? t.added : t.addToCart}</button>
             </div>
-            {inCart > 0 && <Link href={`/${locale}/cart`} className="mt-3 inline-block text-sm font-bold text-accent hover:underline">{t.goCart} ({fmtNum(inCart, locale)})</Link>}
-            <ul className="mt-5 space-y-2 border-t border-line pt-4 text-sm text-muted">
+            {inCart > 0 && <Link href={`/${locale}/cart`} className="mt-3 inline-block text-base font-bold text-accent hover:underline">{t.goCart} ({fmtNum(inCart, locale)})</Link>}
+            <ul className="mt-5 space-y-2 border-t border-line pt-4 text-base text-muted">
               <li>✓ {t.shipTo}</li><li>✓ {t.returnsNote}</li>
             </ul>
           </div>
-          <p className="mt-4 text-xs text-muted">{t.sampleNote}</p>
+          <p className="mt-4 text-[.9rem] text-muted">{t.sampleNote}</p>
         </div>
       </div>
 
@@ -124,26 +124,26 @@ export default function ProductView({ id, locale }: { id: string; locale: Locale
       <section className="mt-12 rounded-3xl border border-line bg-surface">
         <div className="flex gap-1 border-b border-line px-3 pt-3 sm:px-6" role="tablist">
           {([["desc", t.description], ["specs", t.specs], ["reviews", `${t.reviewsTab} (${fmtNum(p.ratingCount, locale)})`]] as const).map(([k, label]) => (
-            <button key={k} role="tab" type="button" aria-selected={tab === k} onClick={() => setTab(k)} className={`rounded-t-xl px-4 py-3 text-sm font-extrabold ${tab === k ? "border-b-[3px] border-[var(--accent)] text-accent" : "text-muted"}`}>{label}</button>
+            <button key={k} role="tab" type="button" aria-selected={tab === k} onClick={() => setTab(k)} className={`rounded-t-xl px-4 py-3 text-base font-extrabold ${tab === k ? "border-b-[3px] border-[var(--accent)] text-accent" : "text-muted"}`}>{label}</button>
           ))}
         </div>
         <div className="p-5 sm:p-8" role="tabpanel">
           {tab === "desc" && <p className="max-w-3xl text-base leading-8 text-fg">{descOf(p, locale)}</p>}
-          {tab === "specs" && <dl className="max-w-2xl divide-y divide-line">{specs.map(([k, v]) => <div key={k} className="grid grid-cols-[10rem_1fr] gap-4 py-3 text-sm"><dt className="font-bold text-muted">{k}</dt><dd className="font-semibold text-fg">{v}</dd></div>)}</dl>}
+          {tab === "specs" && <dl className="max-w-2xl divide-y divide-line">{specs.map(([k, v]) => <div key={k} className="grid grid-cols-[10rem_1fr] gap-4 py-3 text-base"><dt className="font-bold text-muted">{k}</dt><dd className="font-bold text-fg">{v}</dd></div>)}</dl>}
           {tab === "reviews" && (
             <div className="grid gap-8 md:grid-cols-[18rem_1fr]">
               <div>
                 <p className="text-5xl font-extrabold text-fg">{fmtNum(p.rating, locale, 1)}</p>
                 <div className="mt-1"><Stars value={p.rating} locale={locale} /></div>
-                <p className="mt-1 text-sm text-muted">{t.ratingBased(p.ratingCount)}</p>
-                <ul className="mt-4 space-y-2" dir="ltr">{dist.map((d) => <li key={d.s} className="flex items-center gap-2 text-xs text-muted"><span className="w-3">{d.s}</span><span className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--accent-soft)]"><i className="block h-full rounded-full bg-[var(--accent)]" style={{ width: `${d.w}%` }} /></span></li>)}</ul>
+                <p className="mt-1 text-base text-muted">{t.ratingBased(p.ratingCount)}</p>
+                <ul className="mt-4 space-y-2" dir="ltr">{dist.map((d) => <li key={d.s} className="flex items-center gap-2 text-[.9rem] text-muted"><span className="w-3">{d.s}</span><span className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--accent-soft)]"><i className="block h-full rounded-full bg-[var(--accent)]" style={{ width: `${d.w}%` }} /></span></li>)}</ul>
               </div>
               <ul className="space-y-4">
                 {REVIEWS[locale].map((r) => (
                   <li key={r.n} className="rounded-2xl border border-line p-4">
                     <div className="flex items-center justify-between"><span className="font-bold text-fg">{r.n}</span><Stars value={r.r} locale={locale} /></div>
-                    <p className="mt-2 text-sm leading-7 text-fg">{r.t}</p>
-                    <p className="mt-2 text-xs text-muted">{t.sampleReview}</p>
+                    <p className="mt-2 text-base leading-7 text-fg">{r.t}</p>
+                    <p className="mt-2 text-[.9rem] text-muted">{t.sampleReview}</p>
                   </li>
                 ))}
               </ul>

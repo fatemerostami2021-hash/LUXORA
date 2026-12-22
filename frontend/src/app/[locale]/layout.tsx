@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/playfair-display";
@@ -31,6 +31,8 @@ const STORE_DESC = {
   ar: "متجر LUXORA: أحمر شفاه وماسكارا وباليت ومنتجات الحواجب والفرش والعناية بالبشرة مع بحث وفلاتر متقدمة.",
 } as const;
 
+export const viewport: Viewport = { themeColor: "#fff0f5", width: "device-width", initialScale: 1 };
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
@@ -43,7 +45,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     robots: { index: true, follow: true },
     openGraph: { siteName: "LUXORA", locale: locale === "fa" ? "fa_IR" : locale === "ar" ? "ar_AE" : "en_US", type: "website" },
     twitter: { card: "summary_large_image" },
-    themeColor: "#fff0f5",
   };
 }
 

@@ -35,7 +35,10 @@ export default function BannerSlider({ locale }: { locale: Locale }) {
         <div className="flex transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)]" style={{ transform: `translateX(-${i * 100}%)` }}>
           {BANNERS.map((b, k) => (
             <Link key={b.file} href={`/${locale}${b.href}`} className="block w-full shrink-0" aria-hidden={k !== i} tabIndex={k === i ? 0 : -1} aria-label={t.banners.alt[ALT_ORDER[k]]}>
-              <Image src={`/images/shop/banners/${b.file}.webp`} alt={t.banners.alt[ALT_ORDER[k]]} width={1500} height={337} sizes="(min-width:1280px) 1240px, 100vw" priority={k === 0} className="h-auto w-full" />
+              <span className="relative block">
+                <Image src={`/images/shop/banners/${b.file}.webp`} alt={t.banners.alt[ALT_ORDER[k]]} width={1500} height={337} sizes="(min-width:1280px) 1240px, 100vw" priority={k === 0} className="w-full sm:h-auto max-sm:aspect-[16/9] max-sm:object-cover max-sm:object-[50%_50%]" />
+                <span dir="auto" className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent p-4 pt-12 text-lg font-extrabold leading-snug text-white sm:hidden">{t.banners.alt[ALT_ORDER[k]]}</span>
+              </span>
             </Link>
           ))}
         </div>

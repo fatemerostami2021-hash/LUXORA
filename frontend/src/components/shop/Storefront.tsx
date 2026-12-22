@@ -10,6 +10,7 @@ import BigSearch from "./BigSearch";
 import BannerSlider from "./BannerSlider";
 import ProductCard from "./ProductCard";
 import { SHOP_TEXT } from "./text";
+import { SEO } from "./seoText";
 import { EMPTY, allBrands, applyFilters, catLabel, colorFacets, discountOf, filtersToQuery, fmtNum, hasAny, imgOf, parseFilters, priceBounds, toNum, type Filters, type Sort } from "./lib";
 
 const CAT_IMAGE: Record<string, string> = { lips: "nyx-lip-lingerie-liquid-lipstick", eyes: "luxora-volume-mascara-black", brows: "nyx-the-brow-glue", face: "luxora-silk-blush-peach", tools: "luxora-brush-set-5", skincare: "luxora-glow-vitamin-c-serum", nails: "luxora-gel-nail-polish-pink", fragrance: "luxora-eau-de-parfum-rose", sets: "glam-beauty-gift-set" };
@@ -30,10 +31,10 @@ function Group({ title, children, open = true }: { title: string; children: Reac
 
 function Check({ checked, onChange, label, count }: { checked: boolean; onChange: () => void; label: React.ReactNode; count?: number }) {
   return (
-    <label className="flex cursor-pointer items-center gap-2.5 py-1.5 text-sm text-fg">
+    <label className="flex cursor-pointer items-center gap-2.5 py-1.5 text-base text-fg">
       <input type="checkbox" checked={checked} onChange={onChange} className="h-[1.05rem] w-[1.05rem] shrink-0 accent-[var(--accent)]" />
       <span className="min-w-0 flex-1 truncate">{label}</span>
-      {count !== undefined && <span className="text-xs text-muted">{count}</span>}
+      {count !== undefined && <span className="text-[.9rem] text-muted">{count}</span>}
     </label>
   );
 }
@@ -85,17 +86,17 @@ export default function Storefront({ locale }: { locale: Locale }) {
     <div>
       <Group title={t.category}>
         <ul>
-          <li><label className="flex cursor-pointer items-center gap-2.5 py-1.5 text-sm"><input type="radio" name="cat" checked={!f.cat} onChange={() => update({ cat: "" })} className="accent-[var(--accent)]" /><span className="flex-1">{t.allCategories}</span></label></li>
+          <li><label className="flex cursor-pointer items-center gap-2.5 py-1.5 text-base"><input type="radio" name="cat" checked={!f.cat} onChange={() => update({ cat: "" })} className="accent-[var(--accent)]" /><span className="flex-1">{t.allCategories}</span></label></li>
           {shopCategories.map((c) => (
-            <li key={c.id}><label className="flex cursor-pointer items-center gap-2.5 py-1.5 text-sm"><input type="radio" name="cat" checked={f.cat === c.id} onChange={() => update({ cat: c.id })} className="accent-[var(--accent)]" /><span className="flex-1">{c[locale]}</span><span className="text-xs text-muted">{fmtNum(catCounts[c.id] || 0, locale)}</span></label></li>
+            <li key={c.id}><label className="flex cursor-pointer items-center gap-2.5 py-1.5 text-base"><input type="radio" name="cat" checked={f.cat === c.id} onChange={() => update({ cat: c.id })} className="accent-[var(--accent)]" /><span className="flex-1">{c[locale]}</span><span className="text-[.9rem] text-muted">{fmtNum(catCounts[c.id] || 0, locale)}</span></label></li>
           ))}
         </ul>
       </Group>
       <Group title={t.price}>
         <div className="flex items-center gap-2" dir="ltr">
-          <input inputMode="decimal" value={minTxt} onChange={(e) => setMinTxt(e.target.value)} onBlur={() => update({ min: minTxt === "" ? null : toNum(minTxt) })} placeholder={`${t.priceFrom} ${priceBounds.min}`} aria-label={t.priceFrom} className="h-10 w-full min-w-0 rounded-xl border border-line bg-surface px-3 text-sm text-fg outline-none focus:border-[var(--accent)]" />
+          <input inputMode="decimal" value={minTxt} onChange={(e) => setMinTxt(e.target.value)} onBlur={() => update({ min: minTxt === "" ? null : toNum(minTxt) })} placeholder={`${t.priceFrom} ${priceBounds.min}`} aria-label={t.priceFrom} className="h-10 w-full min-w-0 rounded-xl border border-line bg-surface px-3 text-base text-fg outline-none focus:border-[var(--accent)]" />
           <span className="text-muted">–</span>
-          <input inputMode="decimal" value={maxTxt} onChange={(e) => setMaxTxt(e.target.value)} onBlur={() => update({ max: maxTxt === "" ? null : toNum(maxTxt) })} placeholder={`${t.priceTo} ${priceBounds.max}`} aria-label={t.priceTo} className="h-10 w-full min-w-0 rounded-xl border border-line bg-surface px-3 text-sm text-fg outline-none focus:border-[var(--accent)]" />
+          <input inputMode="decimal" value={maxTxt} onChange={(e) => setMaxTxt(e.target.value)} onBlur={() => update({ max: maxTxt === "" ? null : toNum(maxTxt) })} placeholder={`${t.priceTo} ${priceBounds.max}`} aria-label={t.priceTo} className="h-10 w-full min-w-0 rounded-xl border border-line bg-surface px-3 text-base text-fg outline-none focus:border-[var(--accent)]" />
         </div>
         <input type="range" min={priceBounds.min} max={priceBounds.max} value={f.max ?? priceBounds.max} dir="ltr" aria-label={t.priceTo} onChange={(e) => { const v = Number(e.target.value); setMaxTxt(String(v)); update({ max: v >= priceBounds.max ? null : v }); }} className="mt-4 w-full accent-[var(--accent)]" />
       </Group>
@@ -108,13 +109,13 @@ export default function Storefront({ locale }: { locale: Locale }) {
         <div className="flex flex-wrap gap-2">
           {colorFacets.map((c) => {
             const on = f.colors.includes(c.en);
-            return <button key={c.en} type="button" onClick={() => toggle("colors", c.en)} aria-pressed={on} title={c[locale]} className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${on ? "border-[var(--accent)] bg-[var(--accent-soft)] text-fg" : "border-line text-fg"}`}><i className="block h-3.5 w-3.5 rounded-full border border-black/10" style={{ background: c.hex }} />{c[locale]}</button>;
+            return <button key={c.en} type="button" onClick={() => toggle("colors", c.en)} aria-pressed={on} title={c[locale]} className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[.9rem] font-bold ${on ? "border-[var(--accent)] bg-[var(--accent-soft)] text-fg" : "border-line text-fg"}`}><i className="block h-3.5 w-3.5 rounded-full border border-black/10" style={{ background: c.hex }} />{c[locale]}</button>;
           })}
         </div>
       </Group>
       <Group title={t.rating} open={false}>
-        {[4.5, 4, 3.5].map((r) => <label key={r} className="flex cursor-pointer items-center gap-2.5 py-1.5 text-sm"><input type="radio" name="rating" checked={f.rating === r} onChange={() => update({ rating: r })} className="accent-[var(--accent)]" />{t.ratingUp(r)}</label>)}
-        <label className="flex cursor-pointer items-center gap-2.5 py-1.5 text-sm"><input type="radio" name="rating" checked={!f.rating} onChange={() => update({ rating: 0 })} className="accent-[var(--accent)]" />{t.allCategories}</label>
+        {[4.5, 4, 3.5].map((r) => <label key={r} className="flex cursor-pointer items-center gap-2.5 py-1.5 text-base"><input type="radio" name="rating" checked={f.rating === r} onChange={() => update({ rating: r })} className="accent-[var(--accent)]" />{t.ratingUp(r)}</label>)}
+        <label className="flex cursor-pointer items-center gap-2.5 py-1.5 text-base"><input type="radio" name="rating" checked={!f.rating} onChange={() => update({ rating: 0 })} className="accent-[var(--accent)]" />{t.allCategories}</label>
       </Group>
       <Group title={t.only}>
         <Check checked={f.stock} onChange={() => update({ stock: !f.stock })} label={t.onlyStock} />
@@ -128,10 +129,10 @@ export default function Storefront({ locale }: { locale: Locale }) {
     <>
       {/* Hero: name of the page + big search */}
       <section className="mx-auto max-w-7xl px-4 pb-6 pt-8 text-center sm:px-5 sm:pt-12">
-        <h1 className="sf-h1 text-fg">{t.heroTitle}</h1>
-        <p className="mx-auto mt-2 max-w-xl text-sm text-muted sm:text-base">{t.heroText}</p>
+        <h1 className="sf-h1 text-fg">{t.heroTitle}<span className="mt-2 block text-lg font-extrabold text-accent sm:text-2xl">{SEO[locale].heroKeywords}</span></h1>
+        <p className="mx-auto mt-3 max-w-xl text-lg font-semibold text-muted">{t.heroText}</p>
         <div className="mt-6"><BigSearch locale={locale} value={f.q} onSubmit={(q) => { update({ q }); document.getElementById("store")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} /></div>
-        <div className="mt-4 flex flex-wrap justify-center gap-2 text-sm">
+        <div className="mt-4 flex flex-wrap justify-center gap-2 text-base">
           <span className="text-muted">{t.trending}:</span>
           {t.trendingItems.map((x) => <button key={x} type="button" className="chip" style={{ color: "var(--fg)" }} onClick={() => { update({ q: x }); document.getElementById("store")?.scrollIntoView({ behavior: "smooth" }); }}>{x}</button>)}
         </div>
@@ -142,14 +143,14 @@ export default function Storefront({ locale }: { locale: Locale }) {
       {/* Category circles */}
       <section aria-label={t.categories} className="mx-auto max-w-7xl px-4 py-8 sm:px-5">
         <ul className="sf-scroll flex gap-4 overflow-x-auto pb-2 sm:justify-center sm:gap-6">
-          <li className="shrink-0"><button type="button" onClick={() => update({ cat: "" })} className="group flex w-[4.6rem] flex-col items-center gap-2 sm:w-24"><span className={`grid h-[4.2rem] w-[4.2rem] place-items-center rounded-full border-2 bg-[var(--accent-soft)] text-lg font-extrabold text-accent transition-transform group-hover:-translate-y-1 sm:h-20 sm:w-20 ${!f.cat ? "border-[var(--accent)]" : "border-transparent"}`}>★</span><span className="text-xs font-bold text-fg">{t.allCategories}</span></button></li>
+          <li className="shrink-0"><button type="button" onClick={() => update({ cat: "" })} className="group flex w-[4.6rem] flex-col items-center gap-2 sm:w-24"><span className={`grid h-[4.2rem] w-[4.2rem] place-items-center rounded-full border-2 bg-[var(--accent-soft)] text-lg font-extrabold text-accent transition-transform group-hover:-translate-y-1 sm:h-20 sm:w-20 ${!f.cat ? "border-[var(--accent)]" : "border-transparent"}`}>★</span><span className="text-[.9rem] font-bold text-fg">{t.allCategories}</span></button></li>
           {shopCategories.map((c) => (
             <li key={c.id} className="shrink-0">
               <button type="button" onClick={() => { update({ cat: f.cat === c.id ? "" : c.id }); document.getElementById("store")?.scrollIntoView({ behavior: "smooth" }); }} className="group flex w-[4.6rem] flex-col items-center gap-2 sm:w-24" aria-pressed={f.cat === c.id}>
                 <span className={`relative h-[4.2rem] w-[4.2rem] overflow-hidden rounded-full border-2 bg-[var(--accent-soft)] transition-transform group-hover:-translate-y-1 sm:h-20 sm:w-20 ${f.cat === c.id ? "border-[var(--accent)]" : "border-transparent"}`}>
                   <Image src={`/images/shop/products/${CAT_IMAGE[c.id]}.webp`} alt="" width={160} height={160} sizes="80px" className="h-full w-full object-cover" />
                 </span>
-                <span className="text-center text-xs font-bold leading-4 text-fg">{c[locale]}</span>
+                <span className="text-center text-[.9rem] font-bold leading-4 text-fg">{c[locale]}</span>
               </button>
             </li>
           ))}
@@ -162,7 +163,7 @@ export default function Storefront({ locale }: { locale: Locale }) {
           <div className="overflow-hidden rounded-3xl p-4 sm:p-6" style={{ background: "linear-gradient(135deg,#ff86b6,#d12e72)" }}>
             <div className="mb-4 flex items-center justify-between gap-3 text-white">
               <h2 id="deals-h" className="text-xl font-extrabold sm:text-2xl" style={{ fontFamily: "var(--font-sans)" }}>{t.deals}</h2>
-              <Link href={`/${locale}?deal=1#store`} className="rounded-full bg-white/20 px-4 py-2 text-xs font-bold text-white backdrop-blur hover:bg-white/30">{t.dealsAll}</Link>
+              <Link href={`/${locale}?deal=1#store`} className="rounded-full bg-white/20 px-4 py-2 text-[.9rem] font-bold text-white backdrop-blur hover:bg-white/30">{t.dealsAll}</Link>
             </div>
             <ul className="sf-scroll flex snap-x gap-3 overflow-x-auto pb-2">
               {deals.map((p) => <li key={p.id} className="w-[11.5rem] shrink-0 snap-start sm:w-[14rem]"><ProductCard p={p} locale={locale} /></li>)}
@@ -176,24 +177,24 @@ export default function Storefront({ locale }: { locale: Locale }) {
         <h2 id="store-h" className="sr-only">{t.storeName}</h2>
         <div className="grid gap-6 lg:grid-cols-[17rem_1fr]">
           <aside className="hidden self-start rounded-2xl border border-line bg-surface p-4 lg:sticky lg:top-28 lg:block" aria-label={t.filtersTitle}>
-            <div className="flex items-center justify-between pb-1"><p className="text-base font-extrabold text-fg">{t.filters}</p>{filtered && <button type="button" className="text-xs font-bold text-accent" onClick={() => update({ ...EMPTY })}>{t.clearAll}</button>}</div>
+            <div className="flex items-center justify-between pb-1"><p className="text-base font-extrabold text-fg">{t.filters}</p>{filtered && <button type="button" className="text-[.9rem] font-bold text-accent" onClick={() => update({ ...EMPTY })}>{t.clearAll}</button>}</div>
             {filterPanel}
           </aside>
 
           <div className="min-w-0">
             <div className="rounded-2xl border border-line bg-surface p-3 sm:p-4">
               <div className="flex items-center gap-3">
-                <button type="button" onClick={() => setDrawer(true)} className="btn-ghost !h-10 shrink-0 !px-4 text-sm lg:!hidden">{t.filters}{chips.length ? ` (${fmtNum(chips.length, locale)})` : ""}</button>
-                <p className="ms-auto shrink-0 text-sm font-bold text-muted" aria-live="polite">{t.results(list.length)}</p>
+                <button type="button" onClick={() => setDrawer(true)} className="btn-ghost !h-10 shrink-0 !px-4 text-base lg:!hidden">{t.filters}{chips.length ? ` (${fmtNum(chips.length, locale)})` : ""}</button>
+                <p className="ms-auto shrink-0 text-base font-bold text-muted" aria-live="polite">{t.results(list.length)}</p>
               </div>
               <div className="sf-scroll mt-3 flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label={t.sortBy}>
-                <span className="shrink-0 text-sm font-extrabold text-fg">{t.sortBy}:</span>
-                {SORTS.map((s) => <button key={s} type="button" aria-pressed={f.sort === s} onClick={() => update({ sort: s })} className={`shrink-0 rounded-full px-3.5 py-1.5 text-[.82rem] font-bold transition-colors ${f.sort === s ? "bg-[var(--accent)] text-white" : "text-fg hover:bg-[var(--accent-soft)]"}`}>{t.sorts[s]}</button>)}
+                <span className="shrink-0 text-base font-extrabold text-fg">{t.sortBy}:</span>
+                {SORTS.map((s) => <button key={s} type="button" aria-pressed={f.sort === s} onClick={() => update({ sort: s })} className={`shrink-0 rounded-full px-3.5 py-1.5 text-[.97rem] font-bold transition-colors ${f.sort === s ? "bg-[var(--accent)] text-white" : "text-fg hover:bg-[var(--accent-soft)]"}`}>{t.sorts[s]}</button>)}
               </div>
               {chips.length > 0 && (
                 <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
-                  {chips.map((c) => <button key={c.key} type="button" onClick={c.clear} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] py-1 ps-3 pe-2 text-xs font-bold text-fg">{c.label}<CloseIcon width={13} height={13} /></button>)}
-                  <button type="button" onClick={() => update({ ...EMPTY })} className="text-xs font-bold text-accent">{t.clearAll}</button>
+                  {chips.map((c) => <button key={c.key} type="button" onClick={c.clear} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] py-1 ps-3 pe-2 text-[.9rem] font-bold text-fg">{c.label}<CloseIcon width={13} height={13} /></button>)}
+                  <button type="button" onClick={() => update({ ...EMPTY })} className="text-[.9rem] font-bold text-accent">{t.clearAll}</button>
                 </div>
               )}
             </div>
@@ -201,7 +202,7 @@ export default function Storefront({ locale }: { locale: Locale }) {
             {list.length === 0 ? (
               <div className="mt-6 rounded-2xl border border-dashed border-line bg-surface p-10 text-center">
                 <p className="text-lg font-extrabold text-fg">{t.empty}</p>
-                <p className="mt-2 text-sm text-muted">{t.emptyText}</p>
+                <p className="mt-2 text-base text-muted">{t.emptyText}</p>
                 <button type="button" onClick={() => update({ ...EMPTY })} className="btn-primary mt-6">{t.clearAll}</button>
               </div>
             ) : (

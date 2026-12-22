@@ -41,18 +41,18 @@ export default function BottomBar({ locale }: { locale: Locale }) {
   useEffect(() => { const on = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest?.("[data-langpop]")) setLang(false); }; document.addEventListener("mousedown", on); return () => document.removeEventListener("mousedown", on); }, []);
 
   const openFilters = () => { if (isHome) window.dispatchEvent(new Event("luxora:filters")); else router.push(`/${locale}?filters=1#store`); };
-  const item = "relative flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-1 py-2 text-[.68rem] font-bold text-fg transition-colors hover:bg-[var(--accent-soft)] sm:text-xs";
+  const item = "relative flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-1 py-2 text-[.8rem] font-extrabold text-fg transition-colors hover:bg-[var(--accent-soft)] sm:text-sm";
 
   return (
     <>
       {toast && (
         <div role="status" aria-live="polite" className="lx-toast fixed inset-x-3 bottom-[5.6rem] z-[75] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-line bg-surface p-3 shadow-[var(--shadow)]">
           <Image src={toast.image} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-xl object-cover" />
-          <div className="min-w-0 flex-1"><p className="flex items-center gap-1.5 text-sm font-extrabold text-accent"><svg {...I} width={18} height={18} strokeWidth={2.6}><path d="m5 12.500 4.500 4.500L19 7.500" /></svg>{t.addedToast}</p><p className="truncate text-xs text-muted">{toast.name}</p></div>
+          <div className="min-w-0 flex-1"><p className="flex items-center gap-1.5 text-sm font-extrabold text-accent"><svg {...I} width={18} height={18} strokeWidth={2.6}><path d="m5 12.500 4.500 4.500L19 7.500" /></svg>{t.addedToast}</p><p className="truncate text-sm text-muted">{toast.name}</p></div>
           <Link href={`/${locale}/cart`} className="btn-primary !h-9 shrink-0 !px-4 text-xs">{t.viewCart}</Link>
         </div>
       )}
-      <nav aria-label="Quick actions" className="luxora-bar fixed inset-x-3 bottom-3 z-[70] mx-auto flex max-w-xl items-stretch gap-0.5 rounded-[1.6rem] border border-line bg-surface/97 p-1.5 shadow-[0_10px_40px_-8px_rgba(209,46,114,.45)] backdrop-blur-xl" style={{ paddingBottom: "calc(.375rem + env(safe-area-inset-bottom))" }}>
+      <nav aria-label="Quick actions" className="luxora-bar fixed inset-x-3 bottom-3 z-[70] mx-auto flex max-w-xl items-stretch gap-0.5 rounded-[1.6rem] border border-line p-1.5 shadow-[0_10px_40px_-8px_rgba(209,46,114,.45)] backdrop-blur-xl" style={{ paddingBottom: "calc(.375rem + env(safe-area-inset-bottom))", background: "color-mix(in srgb, var(--surface) 96%, transparent)" }}>
         <Link href={`/${locale}`} className={item} aria-current={isHome ? "page" : undefined}>
           <svg {...I}><path d="M3 10.500 12 3l9 7.500V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.500Z" /></svg>{t.shop}
         </Link>

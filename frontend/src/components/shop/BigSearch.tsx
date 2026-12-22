@@ -34,24 +34,24 @@ export default function BigSearch({ locale, value, onSubmit }: { locale: Locale;
           {q.trim() ? (
             hits.length ? (
               <>
-                <p className="px-4 pt-3 text-xs font-bold text-muted">{t.suggestions}</p>
+                <p className="px-4 pt-3 text-[.9rem] font-bold text-muted">{t.suggestions}</p>
                 <ul>
                   {hits.map((p) => (
                     <li key={p.id}>
                       <Link href={`/${locale}/product/${p.id}`} className="flex items-center gap-3 px-4 py-2.5 hover:bg-[var(--accent-soft)]" onClick={() => setOpen(false)}>
                         <Image src={imgOf(p)} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-lg object-cover" />
-                        <span className="min-w-0 flex-1"><span className="block truncate text-sm font-bold text-fg">{nameOf(p, locale)}</span><span className="block text-xs text-muted" dir="ltr" style={{ textAlign: locale === "en" ? "left" : "right" }}>{p.brand}</span></span>
-                        <span className="text-sm font-extrabold text-accent" dir="ltr">{fmtPrice(p.price)}</span>
+                        <span className="min-w-0 flex-1"><span className="block truncate text-base font-bold text-fg">{nameOf(p, locale)}</span><span className="block text-[.9rem] text-muted" dir="ltr" style={{ textAlign: locale === "en" ? "left" : "right" }}>{p.brand}</span></span>
+                        <span className="text-base font-extrabold text-accent" dir="ltr">{fmtPrice(p.price)}</span>
                       </Link>
                     </li>
                   ))}
                 </ul>
-                <button type="submit" className="w-full border-t border-line px-4 py-3 text-start text-sm font-bold text-accent hover:bg-[var(--accent-soft)]">{t.searchResultsFor} «{q}»</button>
+                <button type="submit" className="w-full border-t border-line px-4 py-3 text-start text-base font-bold text-accent hover:bg-[var(--accent-soft)]">{t.searchResultsFor} «{q}»</button>
               </>
-            ) : <p className="px-4 py-5 text-sm text-muted">{t.noSuggestions}</p>
+            ) : <p className="px-4 py-5 text-base text-muted">{t.noSuggestions}</p>
           ) : (
             <div className="p-4">
-              <p className="text-xs font-bold text-muted">{t.trending}</p>
+              <p className="text-[.9rem] font-bold text-muted">{t.trending}</p>
               <div className="mt-3 flex flex-wrap gap-2">{t.trendingItems.map((x) => <button key={x} type="button" className="chip" style={{ color: "var(--fg)" }} onClick={() => { setQ(x); submit(x); }}>{x}</button>)}</div>
             </div>
           )}
