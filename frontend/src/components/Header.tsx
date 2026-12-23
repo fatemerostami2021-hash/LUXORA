@@ -6,7 +6,8 @@ import type { Dict, Locale } from "@/lib/i18n";
 import { MEGA } from "@/data/mega";
 import { getExternalHref } from "@/data/externalLinks";
 import Logo, { Wordmark } from "./Logo";
-import LangFlags from "./LangFlags";
+import LangMenu from "./LangMenu";
+import LangList from "./LangList";
 import SearchPanel from "./SearchPanel";
 import { ArrowIcon, ChevronDown, CloseIcon, MenuIcon, SearchIcon } from "./Icons";
 
@@ -83,7 +84,7 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
 
           <div className="flex items-center gap-2">
             <button type="button" className="icon-btn" aria-label={t.nav.search} onClick={() => setSearchOpen(true)}><SearchIcon width={18} height={18} /></button>
-            <span className="hidden lg:block"><LangFlags locale={locale} size={26} /></span>
+            <span className="hidden lg:block"><LangMenu locale={locale} /></span>
             <Link href={accountHref} className="hidden rounded-full border border-[var(--hdr-line)] px-3 py-2 text-xs font-bold lg:block">{accountLabel}</Link>
             <Link href={cartHref} className="hidden rounded-full border border-[var(--hdr-line)] px-3 py-2 text-xs font-bold lg:block">{cartLabel}</Link>
             <button type="button" className={`burger lg:hidden ${open ? "is-open" : ""}`} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? t.nav.close : t.nav.menu} onClick={() => setOpen(!open)}>
@@ -145,7 +146,7 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
               <li className="border-b border-[var(--hdr-line)]"><Link href={cartHref} className="mnav-row">{cartLabel}</Link></li>
             </ul>
             <div className="mnav-prefs" role="group" aria-label={t.nav.prefs}>
-              <div className="mnav-pref"><span className="mnav-pref-k">{t.nav.langWord}</span><LangFlags locale={locale} size={34} /></div>
+              <div className="mnav-pref"><span className="mnav-pref-k">{t.nav.langWord}</span><LangList locale={locale} /></div>
             </div>
           </nav>
         )}

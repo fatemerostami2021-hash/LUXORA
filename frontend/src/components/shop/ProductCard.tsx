@@ -45,16 +45,16 @@ export default function ProductCard({ p, locale, priority = false }: { p: ShopPr
   return (
     <article ref={ref} onPointerMove={tilt} onPointerLeave={untilt} data-phase={phase} className={`sf-card group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-surface ${inCart ? "border-[var(--accent)]" : "border-line"}`}>
       <span className="sf-shine" aria-hidden="true" />
-      <Link href={href} className="relative block aspect-square overflow-hidden bg-[var(--accent-soft)]" >
+      <Link href={href} className="relative block aspect-[6/5] overflow-hidden bg-[var(--accent-soft)]" >
         <Image src={imgOf(p)} alt={nameOf(p, locale)} width={720} height={720} sizes="(min-width:1280px) 22vw, (min-width:768px) 30vw, 48vw" priority={priority}
-          className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${out ? "opacity-60 grayscale-[.4]" : ""}`} />
+          className={`h-full w-full object-cover object-[50%_46%] transition-transform duration-500 group-hover:scale-[1.04] ${out ? "opacity-60 grayscale-[.4]" : ""}`} />
         <span className="absolute start-2 top-2 flex flex-col gap-1">
           {p.isNew && <span className="rounded-full bg-fg px-2.5 py-1 text-[.8rem] font-bold text-white">{t.newBadge}</span>}
           {inCart > 0 && <span className="lx-bump inline-flex items-center gap-1 rounded-full bg-[var(--accent)] px-2.5 py-1 text-[.8rem] font-bold text-white"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500" /></svg>{bt.inCart}</span>}
         </span>
         {out && <span className="absolute inset-x-0 bottom-0 bg-black/55 py-1.5 text-center text-[.9rem] font-bold text-white">{t.outOfStock}</span>}
       </Link>
-      <div className="flex flex-1 flex-col gap-1.5 p-3 sm:p-4">
+      <div className="flex flex-1 flex-col gap-1 p-3">
         <p className="truncate text-[.88rem] font-bold text-muted" dir="ltr" style={{ textAlign: locale === "en" ? "left" : "right" }}>{p.brand}</p>
         <h3 className="sf-title text-[1.08rem] font-bold leading-6 text-fg"><Link href={href} className="hover:text-accent">{nameOf(p, locale)}</Link></h3>
         <div className="flex items-center justify-between gap-2">
@@ -67,14 +67,14 @@ export default function ProductCard({ p, locale, priority = false }: { p: ShopPr
           ) : null}
         </div>
         {!out && p.stock <= 5 && <p className="text-[.88rem] font-bold text-[#d1245c]">{t.lastOnes(p.stock)}</p>}
-        <div className="mt-auto flex items-end justify-between gap-2 pt-2">
+        <div className="mt-auto flex items-end justify-between gap-2 pt-1">
           {off > 0 ? <span className="rounded-lg bg-[#e11d63] px-2 py-1 text-[.9rem] font-extrabold text-white">{fmtNum(off, locale)}%</span> : <span />}
           <div className="text-end" dir="ltr">
             <p className={`text-xl font-extrabold leading-none ${out ? "text-muted" : "text-fg"}`}>{fmtPrice(p.price)}</p>
             {off > 0 && p.oldPrice ? <p className="mt-1 text-[.9rem] text-muted line-through">{fmtPrice(p.oldPrice)}</p> : null}
           </div>
         </div>
-        <button type="button" onClick={add} disabled={out} className={`btn-primary mt-2 !h-10 w-full justify-center !px-3 text-[.97rem] disabled:cursor-not-allowed disabled:opacity-50 disabled:!transform-none ${inCart > 0 ? "sf-incart" : ""}`}>
+        <button type="button" onClick={add} disabled={out} className={`btn-primary mt-1.5 !h-10 w-full justify-center !px-3 text-[.97rem] disabled:cursor-not-allowed disabled:opacity-50 disabled:!transform-none ${inCart > 0 ? "sf-incart" : ""}`}>
           {out ? t.outOfStock : done ? `✓ ${t.added}` : inCart > 0 ? `✓ ${bt.inCart} (${fmtNum(inCart, locale)}) +` : t.addToCart}
         </button>
       </div>

@@ -127,21 +127,23 @@ export default function Storefront({ locale }: { locale: Locale }) {
 
   return (
     <>
-      {/* Hero: name of the page + big search */}
-      <section className="mx-auto max-w-7xl px-4 pb-6 pt-8 text-center sm:px-5 sm:pt-12">
-        <h1 className="sf-h1 text-fg">{t.heroTitle}<span className="mt-2 block text-lg font-extrabold text-accent sm:text-2xl">{SEO[locale].heroKeywords}</span></h1>
-        <p className="mx-auto mt-3 max-w-xl text-lg font-semibold text-muted">{t.heroText}</p>
-        <div className="mt-6"><BigSearch locale={locale} value={f.q} onSubmit={(q) => { update({ q }); document.getElementById("store")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} /></div>
-        <div className="mt-4 flex flex-wrap justify-center gap-2 text-base">
-          <span className="text-muted">{t.trending}:</span>
-          {t.trendingItems.map((x) => <button key={x} type="button" className="chip" style={{ color: "var(--fg)" }} onClick={() => { update({ q: x }); document.getElementById("store")?.scrollIntoView({ behavior: "smooth" }); }}>{x}</button>)}
+      {!filtered && <BannerSlider locale={locale} />}
+
+      {/* Compact title + big search */}
+      <section className="mx-auto max-w-7xl px-4 pb-2 pt-5 sm:px-5 sm:pt-7">
+        <div className="grid items-center gap-4 lg:grid-cols-[auto_1fr] lg:gap-10">
+          <h1 className="sf-h1 text-center text-fg lg:text-start">{t.heroTitle}<span className="block text-base font-extrabold text-accent sm:text-lg">{SEO[locale].heroKeywords}</span></h1>
+          <div><BigSearch locale={locale} value={f.q} onSubmit={(q) => { update({ q }); document.getElementById("store")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} />
+            <div className="sf-scroll mt-3 flex items-center gap-2 overflow-x-auto pb-1 lg:justify-center">
+              <span className="shrink-0 text-sm font-bold text-muted">{t.trending}:</span>
+              {t.trendingItems.map((x) => <button key={x} type="button" className="chip shrink-0 !py-1" style={{ color: "var(--fg)" }} onClick={() => { update({ q: x }); document.getElementById("store")?.scrollIntoView({ behavior: "smooth" }); }}>{x}</button>)}
+            </div>
+          </div>
         </div>
       </section>
 
-      {!filtered && <BannerSlider locale={locale} />}
-
       {/* Category circles */}
-      <section aria-label={t.categories} className="mx-auto max-w-7xl px-4 py-8 sm:px-5">
+      <section aria-label={t.categories} className="mx-auto max-w-7xl px-4 py-4 sm:px-5">
         <ul className="sf-scroll flex gap-4 overflow-x-auto pb-2 sm:justify-center sm:gap-6">
           <li className="shrink-0"><button type="button" onClick={() => update({ cat: "" })} className="group flex w-[4.6rem] flex-col items-center gap-2 sm:w-24"><span className={`grid h-[4.2rem] w-[4.2rem] place-items-center rounded-full border-2 bg-[var(--accent-soft)] text-lg font-extrabold text-accent transition-transform group-hover:-translate-y-1 sm:h-20 sm:w-20 ${!f.cat ? "border-[var(--accent)]" : "border-transparent"}`}>★</span><span className="text-[.9rem] font-bold text-fg">{t.allCategories}</span></button></li>
           {shopCategories.map((c) => (

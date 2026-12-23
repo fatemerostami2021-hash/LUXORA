@@ -17,7 +17,7 @@ const nf = (loc: string) => (n: number) => n.toLocaleString(loc);
 export const SHOP_TEXT: Record<Locale, ShopText> = {
   fa: {
     storeName: "فروشگاه", heroTitle: "فروشگاه", heroText: "رژ لب، آرایش چشم و ابرو، براش و مراقبت پوست؛ سریع پیدا کن و با فیلتر دقیق انتخاب کن.",
-    searchPlaceholder: "دنبال چی می‌گردی؟ رژ لب، ریمل، براش، سرم…", searchBtn: "جستجو", trending: "جستجوهای پرطرفدار", trendingItems: ["رژ لب", "ژل ابرو", "پالت سایه", "براش", "سرم", "ریمل"],
+    searchPlaceholder: "کالای مورد نظر شما چیست؟ مثلاً رژ لب، ریمل، براش…", searchBtn: "جستجو", trending: "جستجوهای پرطرفدار", trendingItems: ["رژ لب", "ژل ابرو", "پالت سایه", "براش", "سرم", "ریمل"],
     suggestions: "پیشنهادها", noSuggestions: "محصولی با این نام پیدا نشد.", categories: "دسته‌بندی‌ها", allCategories: "همه", deals: "تخفیف‌های ویژه", dealsAll: "مشاهده همه تخفیف‌ها", bestsellers: "پرفروش‌ترین‌ها", newest: "تازه‌های فروشگاه", viewAll: "مشاهده همه",
     results: (n) => `${nf("fa-IR")(n)} کالا`, sortBy: "مرتب‌سازی", sorts: { relevant: "مرتبط‌ترین", popular: "پرفروش‌ترین", new: "جدیدترین", cheap: "ارزان‌ترین", expensive: "گران‌ترین", rating: "بالاترین امتیاز", discount: "بیشترین تخفیف" },
     filters: "فیلترها", filtersTitle: "فیلتر محصولات", clearAll: "حذف همه فیلترها", apply: (n) => `نمایش ${nf("fa-IR")(n)} کالا`,
@@ -31,7 +31,7 @@ export const SHOP_TEXT: Record<Locale, ShopText> = {
   },
   en: {
     storeName: "Shop", heroTitle: "Shop", heroText: "Lipstick, eye and brow makeup, brushes and skincare. Search fast and narrow it down with filters.",
-    searchPlaceholder: "What are you looking for? Lipstick, mascara, brush, serum…", searchBtn: "Search", trending: "Popular searches", trendingItems: ["Lipstick", "Brow gel", "Eyeshadow palette", "Brush", "Serum", "Mascara"],
+    searchPlaceholder: "What are you shopping for? e.g. lipstick, mascara, brush…", searchBtn: "Search", trending: "Popular searches", trendingItems: ["Lipstick", "Brow gel", "Eyeshadow palette", "Brush", "Serum", "Mascara"],
     suggestions: "Suggestions", noSuggestions: "No product with that name.", categories: "Categories", allCategories: "All", deals: "Special offers", dealsAll: "See all offers", bestsellers: "Best sellers", newest: "New in the shop", viewAll: "View all",
     results: (n) => `${n} product${n === 1 ? "" : "s"}`, sortBy: "Sort by", sorts: { relevant: "Most relevant", popular: "Best selling", new: "Newest", cheap: "Price: low to high", expensive: "Price: high to low", rating: "Top rated", discount: "Biggest discount" },
     filters: "Filters", filtersTitle: "Filter products", clearAll: "Clear all filters", apply: (n) => `Show ${n} product${n === 1 ? "" : "s"}`,
@@ -45,7 +45,7 @@ export const SHOP_TEXT: Record<Locale, ShopText> = {
   },
   ar: {
     storeName: "المتجر", heroTitle: "المتجر", heroText: "أحمر شفاه ومكياج العيون والحواجب وفرش وعناية بالبشرة. ابحثي بسرعة وضيّقي النتائج بالفلاتر.",
-    searchPlaceholder: "عمّ تبحثين؟ أحمر شفاه، ماسكارا، فرشاة، سيروم…", searchBtn: "بحث", trending: "عمليات البحث الشائعة", trendingItems: ["أحمر شفاه", "جل الحواجب", "باليت", "فرشاة", "سيروم", "ماسكارا"],
+    searchPlaceholder: "ما المنتج الذي تبحثين عنه؟ مثلاً أحمر شفاه، ماسكارا…", searchBtn: "بحث", trending: "عمليات البحث الشائعة", trendingItems: ["أحمر شفاه", "جل الحواجب", "باليت", "فرشاة", "سيروم", "ماسكارا"],
     suggestions: "اقتراحات", noSuggestions: "لا يوجد منتج بهذا الاسم.", categories: "الفئات", allCategories: "الكل", deals: "عروض خاصة", dealsAll: "عرض كل العروض", bestsellers: "الأكثر مبيعاً", newest: "جديد المتجر", viewAll: "عرض الكل",
     results: (n) => `${n} منتج`, sortBy: "ترتيب حسب", sorts: { relevant: "الأكثر صلة", popular: "الأكثر مبيعاً", new: "الأحدث", cheap: "السعر: من الأقل", expensive: "السعر: من الأعلى", rating: "الأعلى تقييماً", discount: "أكبر خصم" },
     filters: "الفلاتر", filtersTitle: "تصفية المنتجات", clearAll: "مسح كل الفلاتر", apply: (n) => `عرض ${n} منتج`,

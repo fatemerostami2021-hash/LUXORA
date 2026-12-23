@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useStore } from "./StoreProvider";
-import LangFlags from "./LangFlags";
+import LangList from "./LangList";
 import { Flag } from "./Flags";
 import { BAR_TEXT } from "./shop/barText";
 import { fmtNum } from "./shop/lib";
@@ -59,11 +59,19 @@ export default function BottomBar({ locale }: { locale: Locale }) {
         <button type="button" onClick={openFilters} className={item}>
           <svg {...I}><path d="M4 6h16M7 12h10M10 18h4" /></svg>{t.filters}
         </button>
-        <div className="relative flex min-w-0 flex-1" data-langpop>
+        <div className="flex min-w-0 flex-1" data-langpop>
           <button type="button" onClick={() => setLang((v) => !v)} aria-expanded={lang} aria-haspopup="true" className={item + " w-full"}>
             <Flag locale={locale} size={22} />{t.language}
           </button>
-          {lang && <div className="lx-pop absolute bottom-[calc(100%+.6rem)] start-1/2 -translate-x-1/2 rounded-2xl border border-line bg-surface p-3 shadow-[var(--shadow)] rtl:translate-x-1/2"><LangFlags locale={locale} size={36} /></div>}
+          {lang && (
+            <>
+              <button type="button" aria-label="Close" className="fixed inset-0 z-[71] cursor-default bg-black/25" onClick={() => setLang(false)} />
+              <div role="dialog" aria-label={t.language} className="lx-pop fixed inset-x-3 bottom-[5.9rem] z-[72] mx-auto max-w-sm rounded-3xl border border-line bg-surface p-4 shadow-[var(--shadow)]">
+                <p className="mb-3 text-center text-base font-extrabold text-fg">{t.pickLanguage}</p>
+                <LangList locale={locale} onPick={() => setLang(false)} />
+              </div>
+            </>
+          )}
         </div>
         <Link href={`/${locale}/cart`} className={item} aria-label={`${t.cart} (${count})`}>
           <span className={`relative ${bump ? "lx-bump" : ""}`}>
