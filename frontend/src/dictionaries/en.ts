@@ -1,6 +1,6 @@
 export const en = {
   tagline: "THE ART OF HAIR TECHNOLOGY",
-  announcement: "Elevate Your Routine. Experience the Extraordinary.",
+  announcement: "Cosmetics buying & selling centre in Shiraz",
   nav: { main: "Main navigation", shop: "Shop", brands: "Brands", about: "About", contact: "Contact", theme: "Toggle light/dark theme", menu: "Open menu", close: "Close menu", menuWord: "Menu", prefs: "Preferences", langWord: "Language", themeWord: "Theme", search: "Search", language: "Switch language", skip: "Skip to content", shopMenu: "Shop menu" },
   common: { preview: "Phase 1 preview: demo content, not connected to real data yet." },
   home: {

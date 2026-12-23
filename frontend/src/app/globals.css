@@ -361,3 +361,11 @@ input, select, textarea { font-size: max(16px, 1em); font-weight: 600; }
 .sf-title { min-height: 0; font-weight: 800; }
 .sf-h1 { font-weight: 800; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---- Subtle brand name next to the small logo; mobile-safe layout ---- */
+.wm-letters { font-size: 1.2rem; letter-spacing: .2em; margin-inline-end: -.2em; font-weight: 500; }
+.wm-l { opacity: .85; }
+.wm-sub { font-size: .52rem; letter-spacing: .3em; font-weight: 700; }
+@media (max-width: 640px) { .wm-letters { font-size: .88rem; letter-spacing: .16em; margin-inline-end: -.16em; } .wm-sub { display: none; } }
+html, body { max-width: 100%; overflow-x: clip; }
+.luxora-bar a, .luxora-bar button { -webkit-tap-highlight-color: transparent; min-height: 3.4rem; }

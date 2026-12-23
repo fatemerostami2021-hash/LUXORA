@@ -131,9 +131,9 @@ export default function Storefront({ locale }: { locale: Locale }) {
 
       {/* Compact title + big search */}
       <section className="mx-auto max-w-7xl px-4 pb-2 pt-5 sm:px-5 sm:pt-7">
-        <div className="grid items-center gap-4 lg:grid-cols-[auto_1fr] lg:gap-10">
-          <h1 className="sf-h1 text-center text-fg lg:text-start">{t.heroTitle}<span className="block text-base font-extrabold text-accent sm:text-lg">{SEO[locale].heroKeywords}</span></h1>
-          <div><BigSearch locale={locale} value={f.q} onSubmit={(q) => { update({ q }); document.getElementById("store")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} />
+        <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-10">
+          <h1 className="sf-h1 min-w-0 text-center text-fg lg:text-start">{t.heroTitle}<span className="block text-base font-extrabold text-accent sm:text-lg">{SEO[locale].heroKeywords}</span></h1>
+          <div className="min-w-0"><BigSearch locale={locale} value={f.q} onSubmit={(q) => { update({ q }); document.getElementById("store")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} />
             <div className="sf-scroll mt-3 flex items-center gap-2 overflow-x-auto pb-1 lg:justify-center">
               <span className="shrink-0 text-sm font-bold text-muted">{t.trending}:</span>
               {t.trendingItems.map((x) => <button key={x} type="button" className="chip shrink-0 !py-1" style={{ color: "var(--fg)" }} onClick={() => { update({ q: x }); document.getElementById("store")?.scrollIntoView({ behavior: "smooth" }); }}>{x}</button>)}

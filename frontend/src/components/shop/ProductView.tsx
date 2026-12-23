@@ -122,9 +122,9 @@ export default function ProductView({ id, locale }: { id: string; locale: Locale
 
       {/* tabs */}
       <section className="mt-12 rounded-3xl border border-line bg-surface">
-        <div className="flex gap-1 border-b border-line px-3 pt-3 sm:px-6" role="tablist">
+        <div className="sf-scroll flex gap-1 overflow-x-auto border-b border-line px-2 pt-3 sm:px-6" role="tablist">
           {([["desc", t.description], ["specs", t.specs], ["reviews", `${t.reviewsTab} (${fmtNum(p.ratingCount, locale)})`]] as const).map(([k, label]) => (
-            <button key={k} role="tab" type="button" aria-selected={tab === k} onClick={() => setTab(k)} className={`rounded-t-xl px-4 py-3 text-base font-extrabold ${tab === k ? "border-b-[3px] border-[var(--accent)] text-accent" : "text-muted"}`}>{label}</button>
+            <button key={k} role="tab" type="button" aria-selected={tab === k} onClick={() => setTab(k)} className={`shrink-0 whitespace-nowrap rounded-t-xl px-3 py-3 text-base font-extrabold sm:px-4 ${tab === k ? "border-b-[3px] border-[var(--accent)] text-accent" : "text-muted"}`}>{label}</button>
           ))}
         </div>
         <div className="p-5 sm:p-8" role="tabpanel">

@@ -2,7 +2,7 @@ import type { Dict } from "@/lib/i18n";
 
 export const fa: Dict = {
   tagline: "هنرِ فناوری مو",
-  announcement: "روتین خود را ارتقا بده؛ تجربه‌ای فراتر از معمول.",
+  announcement: "مرکز خرید و فروش لوازم آرایشی در شیراز",
   nav: { main: "ناوبری اصلی", shop: "فروشگاه", brands: "برندها", about: "درباره ما", contact: "تماس", theme: "تغییر تم روشن/تیره", menu: "باز کردن منو", close: "بستن منو", menuWord: "منو", prefs: "تنظیمات", langWord: "زبان", themeWord: "تم", search: "جستجو", language: "تغییر زبان", skip: "رفتن به محتوا", shopMenu: "منوی فروشگاه" },
   common: { preview: "پیش‌نمایش فاز ۱: محتوای نمونه، هنوز به داده واقعی وصل نیست." },
   home: {

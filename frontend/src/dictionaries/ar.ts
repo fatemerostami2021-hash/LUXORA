@@ -2,7 +2,7 @@ import type { Dict } from "@/lib/i18n";
 
 export const ar: Dict = {
   tagline: "فن تكنولوجيا الشعر",
-  announcement: "ارتقي بروتينكِ واكتشفي تجربة استثنائية.",
+  announcement: "مركز بيع وشراء مستحضرات التجميل في شيراز",
   nav: { main: "التنقل الرئيسي", shop: "المتجر", brands: "العلامات التجارية", about: "من نحن", contact: "تواصل معنا", theme: "تبديل المظهر الفاتح والداكن", menu: "فتح القائمة", close: "إغلاق القائمة", menuWord: "القائمة", prefs: "التفضيلات", langWord: "اللغة", themeWord: "المظهر", search: "بحث", language: "تغيير اللغة", skip: "انتقلي إلى المحتوى", shopMenu: "قائمة المتجر" },
   common: { preview: "معاينة: هذا المحتوى تجريبي وسيتم ربطه بالبيانات الفعلية لاحقاً." },
   home: {

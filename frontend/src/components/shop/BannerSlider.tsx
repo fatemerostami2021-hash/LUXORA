@@ -37,7 +37,7 @@ export default function BannerSlider({ locale }: { locale: Locale }) {
             <Link key={b.file} href={`/${locale}${b.href}`} className="block w-full shrink-0" aria-hidden={k !== i} tabIndex={k === i ? 0 : -1} aria-label={t.banners.alt[ALT_ORDER[k]]}>
               <span className="relative block">
                 <Image src={`/images/shop/banners/${b.file}.webp`} alt={t.banners.alt[ALT_ORDER[k]]} width={1500} height={337} sizes="100vw" priority={k === 0} className="w-full sm:h-auto max-sm:aspect-[16/9] max-sm:object-cover max-sm:object-[50%_50%]" />
-                <span dir="auto" className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent p-4 pt-12 text-lg font-extrabold leading-snug text-white sm:hidden">{t.banners.alt[ALT_ORDER[k]]}</span>
+                <span dir="auto" className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent px-4 pb-8 pt-12 text-lg font-extrabold leading-snug text-white sm:hidden">{t.banners.alt[ALT_ORDER[k]]}</span>
               </span>
             </Link>
           ))}
@@ -49,7 +49,7 @@ export default function BannerSlider({ locale }: { locale: Locale }) {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
         </button>
       </div>
-      <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center gap-2 max-sm:bottom-[3.2rem]" role="tablist" aria-label="Slides">
+      <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center gap-2 max-sm:bottom-2" role="tablist" aria-label="Slides">
         {BANNERS.map((b, k) => (
           <button key={b.file} type="button" role="tab" aria-selected={k === i} aria-label={`${k + 1}`} onClick={() => go(k)} className={`h-2.5 rounded-full transition-all ${k === i ? "w-8 bg-[var(--accent)]" : "w-2.5 bg-white/80"}`} />
         ))}

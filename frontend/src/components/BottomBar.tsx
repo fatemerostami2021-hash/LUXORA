@@ -41,7 +41,7 @@ export default function BottomBar({ locale }: { locale: Locale }) {
   useEffect(() => { const on = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest?.("[data-langpop]")) setLang(false); }; document.addEventListener("mousedown", on); return () => document.removeEventListener("mousedown", on); }, []);
 
   const openFilters = () => { if (isHome) window.dispatchEvent(new Event("luxora:filters")); else router.push(`/${locale}?filters=1#store`); };
-  const item = "relative flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-1 py-2 text-[.8rem] font-extrabold text-fg transition-colors hover:bg-[var(--accent-soft)] sm:text-sm";
+  const item = "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 whitespace-nowrap rounded-2xl px-0.5 py-2 text-[.74rem] leading-none min-[400px]:text-[.8rem] font-extrabold text-fg transition-colors hover:bg-[var(--accent-soft)] sm:text-sm";
 
   return (
     <>
