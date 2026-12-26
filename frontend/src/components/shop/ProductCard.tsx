@@ -74,8 +74,8 @@ export default function ProductCard({ p, locale, priority = false }: { p: ShopPr
             {off > 0 && p.oldPrice ? <p className="mt-1 text-[.9rem] text-muted line-through">{fmtPrice(p.oldPrice)}</p> : null}
           </div>
         </div>
-        <button type="button" onClick={add} disabled={out} className={`btn-primary mt-1.5 !h-10 w-full justify-center !px-3 text-[.97rem] disabled:cursor-not-allowed disabled:opacity-50 disabled:!transform-none ${inCart > 0 ? "sf-incart" : ""}`}>
-          {out ? t.outOfStock : done ? `✓ ${t.added}` : inCart > 0 ? `✓ ${bt.inCart} (${fmtNum(inCart, locale)}) +` : t.addToCart}
+        <button type="button" onClick={add} disabled={out} className={`sf-add mt-1.5 ${inCart > 0 ? "sf-incart" : ""}`}>
+          {out ? t.outOfStock : done ? (<><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500" /></svg>{t.added}</>) : inCart > 0 ? (<><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500" /></svg>{bt.inCart} ({fmtNum(inCart, locale)}) +</>) : (<><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.600" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>{t.addToCart}</>)}
         </button>
       </div>
     </article>

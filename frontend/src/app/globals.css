@@ -369,3 +369,24 @@ input, select, textarea { font-size: max(16px, 1em); font-weight: 600; }
 @media (max-width: 640px) { .wm-letters { font-size: .88rem; letter-spacing: .16em; margin-inline-end: -.16em; } .wm-sub { display: none; } }
 html, body { max-width: 100%; overflow-x: clip; }
 .luxora-bar a, .luxora-bar button { -webkit-tap-highlight-color: transparent; min-height: 3.4rem; }
+
+/* ---- New Year 2027 splash ---- */
+.ny-splash { background: radial-gradient(120% 90% at 50% 0%, #ff8fc0 0%, #e0488a 45%, #8f1d57 100%); animation: ny-in .5s ease both; }
+.ny-splash.ny-leave { animation: ny-out .6s ease both; }
+@keyframes ny-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ny-out { to { opacity: 0; transform: scale(1.04); } }
+.ny-rise { animation: ny-rise .9s cubic-bezier(.2,.9,.25,1) both; }
+@keyframes ny-rise { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }
+.ny-year { background: linear-gradient(120deg, #fff6d4 0%, #f7d56b 35%, #fff 55%, #f2cf6b 80%, #fff6d4 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 10px 30px rgba(90,10,50,.45)); animation: ny-rise .9s .55s cubic-bezier(.2,.9,.25,1) both, ny-shine 3.2s 1.4s linear infinite; }
+@keyframes ny-shine { to { background-position: -200% 0; } }
+.ny-bar { animation: ny-bar linear both; }
+@keyframes ny-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .ny-rise, .ny-year, .ny-splash { animation: none !important; } .ny-bar { display: none; } }
+
+/* ---- Add-to-cart button on product cards: compact, high contrast, bold ---- */
+.sf-add { display: inline-flex; width: 100%; align-items: center; justify-content: center; gap: .35rem; min-height: 2.4rem; padding: 0 .5rem; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap; font-family: inherit; font-size: .95rem; font-weight: 900; line-height: 1; color: #fff; background: linear-gradient(135deg, #e0488a, #b81f5e); text-shadow: 0 1px 1px rgba(60,0,30,.35); box-shadow: 0 6px 14px -8px rgba(184,31,94,.8); transition: transform .2s, box-shadow .2s, filter .2s; }
+.sf-add:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.sf-add:active { transform: scale(.97); }
+.sf-add:disabled { cursor: not-allowed; background: #9a8a92; box-shadow: none; text-shadow: none; transform: none; filter: none; }
+.sf-add.sf-incart { background: var(--fg) !important; box-shadow: none; }
+@media (max-width: 380px) { .sf-add { font-size: .88rem; } }

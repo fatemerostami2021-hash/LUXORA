@@ -7,6 +7,7 @@ import { MEGA } from "@/data/mega";
 import { getExternalHref } from "@/data/externalLinks";
 import Logo, { Wordmark } from "./Logo";
 import LangMenu from "./LangMenu";
+import { GREETING, useFestive } from "./festive";
 import LangList from "./LangList";
 import SearchPanel from "./SearchPanel";
 import { ArrowIcon, ChevronDown, CloseIcon, MenuIcon, SearchIcon } from "./Icons";
@@ -14,6 +15,7 @@ import { ArrowIcon, ChevronDown, CloseIcon, MenuIcon, SearchIcon } from "./Icons
 export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
   const pathname = usePathname() ?? `/${locale}`;
   const mega = MEGA[locale];
+  const festive = useFestive();
   const [open, setOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -62,7 +64,7 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
   return (
     <header className="sticky top-0 z-40" onMouseLeave={closeMega}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2">{t.nav.skip}</a>
-      <div className="announce px-4 py-2 text-center text-xs font-semibold">{t.announcement}</div>
+      <div className="announce px-4 py-2 text-center text-xs font-semibold">{festive && <b className="me-2 font-extrabold">❄ {GREETING[locale].top} ❄</b>}{t.announcement}</div>
       <div className="site-header">
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5">
           <Link href={`/${locale}`} className="brand-link flex items-center gap-3" aria-label="LUXORA">

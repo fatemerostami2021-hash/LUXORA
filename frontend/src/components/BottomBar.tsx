@@ -48,8 +48,8 @@ export default function BottomBar({ locale }: { locale: Locale }) {
       {toast && (
         <div role="status" aria-live="polite" className="lx-toast fixed inset-x-3 bottom-[5.6rem] z-[75] mx-auto flex max-w-md items-center gap-3 rounded-2xl border border-line bg-surface p-3 shadow-[var(--shadow)]">
           <Image src={toast.image} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-xl object-cover" />
-          <div className="min-w-0 flex-1"><p className="flex items-center gap-1.5 text-sm font-extrabold text-accent"><svg {...I} width={18} height={18} strokeWidth={2.6}><path d="m5 12.500 4.500 4.500L19 7.500" /></svg>{t.addedToast}</p><p className="truncate text-sm text-muted">{toast.name}</p></div>
-          <Link href={`/${locale}/cart`} className="btn-primary !h-9 shrink-0 !px-4 text-xs">{t.viewCart}</Link>
+          <div className="min-w-0 flex-1"><p className="flex items-center gap-1.5 text-[.95rem] font-extrabold leading-tight text-accent" style={{ whiteSpace: "nowrap" }}><svg {...I} width={18} height={18} strokeWidth={2.6}><path d="m5 12.500 4.500 4.500L19 7.500" /></svg><span className="min-w-0 truncate">{t.addedToast}</span></p><p className="truncate text-sm font-semibold text-muted">{toast.name}</p></div>
+          <Link href={`/${locale}/cart`} className="btn-primary !h-9 shrink-0 !px-3 !text-[.85rem]">{t.viewCart}</Link>
         </div>
       )}
       <nav aria-label="Quick actions" className="luxora-bar fixed inset-x-3 bottom-3 z-[70] mx-auto flex max-w-xl items-stretch gap-0.5 rounded-[1.6rem] border border-line p-1.5 shadow-[0_10px_40px_-8px_rgba(209,46,114,.45)] backdrop-blur-xl" style={{ paddingBottom: "calc(.375rem + env(safe-area-inset-bottom))", background: "color-mix(in srgb, var(--surface) 96%, transparent)" }}>

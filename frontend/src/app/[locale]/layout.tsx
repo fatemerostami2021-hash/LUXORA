@@ -15,6 +15,7 @@ import BrandRail from "@/components/BrandRail";
 import ChatWidget from "@/components/ChatWidget";
 import CookieNotice from "@/components/CookieNotice";
 import BottomBar from "@/components/BottomBar";
+import NewYear from "@/components/NewYear";
 import { SITE_URL } from "@/lib/seo";
 import { SITE } from "@/data/site";
 import ScrollEffects from "@/components/ScrollEffects";
@@ -77,6 +78,7 @@ export default async function RootLayout({
         <ChatWidget locale={locale} />
         <CookieNotice locale={locale} />
         <BottomBar locale={locale} />
+        <NewYear locale={locale} />
         <ScrollEffects />
         <MouseMotion />
       </StoreProvider></body>
