@@ -37,9 +37,10 @@ export default function ChatWidget({ locale }: { locale: Locale }) {
     if (open) { setHintOn(false); return; }
     const list = FAB_MSGS[locale] ?? FAB_MSGS.en;
     let hide: number | undefined;
-    const show = () => { setHintOn(true); hide = window.setTimeout(() => setHintOn(false), 3500); };
-    const first = window.setTimeout(show, 3000);
-    const t = window.setInterval(() => { setHint((v) => (v + 1) % list.length); show(); }, 7000);
+    let shown = 0;
+    const show = () => { if (shown++ >= 2) return; setHintOn(true); hide = window.setTimeout(() => setHintOn(false), 3000); };
+    const first = window.setTimeout(show, 6000);
+    const t = window.setInterval(() => { setHint((v) => (v + 1) % list.length); show(); }, 14000);
     return () => { window.clearTimeout(first); window.clearTimeout(hide); window.clearInterval(t); };
   }, [open, locale]);
 
@@ -67,7 +68,7 @@ export default function ChatWidget({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <div className="chat-widget fixed bottom-4 end-4 z-30 flex flex-col items-end gap-3 sm:bottom-6 sm:end-6">
+    <div className="chat-widget fixed bottom-4 end-3 z-30 flex flex-col items-end gap-2 sm:bottom-6 sm:end-6">
       {open && (
         <section role="dialog" aria-label={c.title}
           className="card flex h-[min(34rem,calc(100vh-9rem))] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden !rounded-3xl">
@@ -137,9 +138,9 @@ export default function ChatWidget({ locale }: { locale: Locale }) {
         <div className={`chat-hint ${hintOn ? "is-on" : ""}`} aria-hidden="true">{(FAB_MSGS[locale] ?? FAB_MSGS.en)[hint]}</div>
       )}
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? c.close : c.open}
-        className="chat-fab relative grid h-14 w-14 place-items-center rounded-full">
-        {open ? <CloseIcon width={24} height={24} /> : (() => { const I = FAB_ICONS[fabIdx]; return <span key={fabIdx} className="fab-icon"><I width={26} height={26} /></span>; })()}
-        <span className="absolute end-0 top-0 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-400" />
+        className="chat-fab relative grid h-10 w-10 place-items-center rounded-full sm:h-12 sm:w-12">
+        {open ? <CloseIcon width={20} height={20} /> : (() => { const I = FAB_ICONS[fabIdx]; return <span key={fabIdx} className="fab-icon"><I width={19} height={19} /></span>; })()}
+        <span className="absolute end-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-400" />
       </button>
     </div>
   );
