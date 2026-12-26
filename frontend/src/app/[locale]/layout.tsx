@@ -13,7 +13,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BrandRail from "@/components/BrandRail";
 import ChatWidget from "@/components/ChatWidget";
-import CookieNotice from "@/components/CookieNotice";
+import FirstVisitSheet from "@/components/FirstVisitSheet";
+import PwaRegister from "@/components/PwaRegister";
 import BottomBar from "@/components/BottomBar";
 import NewYear from "@/components/NewYear";
 import { SITE_URL } from "@/lib/seo";
@@ -42,6 +43,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: `LUXORA | ${STORE_TITLE[locale]}`, template: "%s | LUXORA" },
     description: STORE_DESC[locale],
     applicationName: "LUXORA",
+    icons: { icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }], apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }] },
+    appleWebApp: { capable: true, title: "LUXORA", statusBarStyle: "default" },
+    formatDetection: { telephone: false },
     alternates: { languages: { en: "/en", fa: "/fa", ar: "/ar" } },
     robots: { index: true, follow: true },
     openGraph: { siteName: "LUXORA", locale: locale === "fa" ? "fa_IR" : locale === "ar" ? "ar_AE" : "en_US", type: "website" },
@@ -76,7 +80,8 @@ export default async function RootLayout({
         <BrandRail t={t.rail} />
         <Footer locale={locale} t={t} />
         <ChatWidget locale={locale} />
-        <CookieNotice locale={locale} />
+        <FirstVisitSheet locale={locale} />
+        <PwaRegister />
         <BottomBar locale={locale} />
         <NewYear locale={locale} />
         <ScrollEffects />

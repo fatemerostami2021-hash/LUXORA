@@ -23,7 +23,7 @@ export default function NewYear({ locale }: { locale: Locale }) {
 
   const close = useCallback(() => {
     try { sessionStorage.setItem(KEY, "1"); } catch { /* ignore */ }
-    setLeaving(true); window.setTimeout(() => { setSplash(false); setLeaving(false); }, 600);
+    setLeaving(true); window.setTimeout(() => { setSplash(false); setLeaving(false); window.dispatchEvent(new Event("luxora:splash-closed")); }, 600);
   }, []);
 
   useEffect(() => {
