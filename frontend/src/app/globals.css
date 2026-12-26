@@ -409,11 +409,8 @@ html, body { max-width: 100%; overflow-x: clip; }
 
 /* ---- Typing brand name (small, italic) ---- */
 .tw-word { position: relative; display: inline-grid; font-family: "Playfair Display Variable", "Times New Roman", serif; font-style: italic; font-weight: 600; font-size: 1.25rem; letter-spacing: .06em; line-height: 1.2; }
-.tw-ghost { grid-area: 1/1; visibility: hidden; }
-.tw-live { grid-area: 1/1; display: inline-flex; align-items: center; color: transparent; background: linear-gradient(90deg, #d12e72, #f0a24a); -webkit-background-clip: text; background-clip: text; }
-.tw-caret { display: inline-block; width: 2px; height: 1.05em; margin-inline-start: 2px; background: #d12e72; animation: tw-blink 1s steps(1) infinite; }
-@keyframes tw-blink { 50% { opacity: 0; } }
+.tw-ghost { grid-area: 1/1; visibility: hidden; padding-inline-end: .2em; }
+.tw-live { grid-area: 1/1; display: inline-flex; align-items: center; padding-inline-end: .2em; color: transparent; background: linear-gradient(90deg, #d12e72, #f0a24a); -webkit-background-clip: text; background-clip: text; }
 @media (max-width: 640px) { .tw-word { font-size: 1.05rem; } }
-@media (prefers-reduced-motion: reduce) { .tw-caret { display: none; } }
 
 html.menu-open .chat-widget { display: none; }

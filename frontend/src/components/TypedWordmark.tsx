@@ -20,7 +20,7 @@ export default function TypedWordmark({ text = "LUXORA" }: { text?: string }) {
   return (
     <span className="tw-word" dir="ltr" aria-hidden="true">
       <span className="tw-ghost">{text}</span>
-      <span className="tw-live">{text.slice(0, n)}<i className="tw-caret" /></span>
+      <span className="tw-live">{text.slice(0, n)}</span>
     </span>
   );
 }
