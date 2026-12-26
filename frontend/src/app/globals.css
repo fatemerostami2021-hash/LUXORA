@@ -414,3 +414,14 @@ html, body { max-width: 100%; overflow-x: clip; }
 @media (max-width: 640px) { .tw-word { font-size: 1.05rem; } }
 
 html.menu-open .chat-widget { display: none; }
+
+/* ---- Burger as a 3x3 "chocolate bar" of dots that ripple like a heartbeat ---- */
+.burger-grid { display: grid; grid-template-columns: repeat(3, .42rem); grid-template-rows: repeat(3, .42rem); gap: .24rem; }
+.burger-grid i { display: block; border-radius: 38%; background: linear-gradient(135deg, #ff8fb8, #d12e72); box-shadow: 0 1px 3px rgba(209,46,114,.35); animation: bg-beat 2.2s ease-in-out infinite; animation-delay: var(--d, 0ms); will-change: transform, opacity; }
+@keyframes bg-beat { 0%, 62%, 100% { transform: scale(1); opacity: 1; } 18% { transform: scale(1.38); opacity: 1; } 34% { transform: scale(.72); opacity: .55; } 48% { transform: scale(1.12); opacity: .9; } }
+.burger:hover .burger-grid i { animation-duration: 1.2s; }
+/* open state: dots collapse into an X */
+.burger.is-open .burger-grid i { animation: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s; }
+.burger.is-open .burger-grid i:nth-child(2), .burger.is-open .burger-grid i:nth-child(4), .burger.is-open .burger-grid i:nth-child(6), .burger.is-open .burger-grid i:nth-child(8) { transform: scale(0); opacity: 0; }
+.burger.is-open .burger-grid i:nth-child(1), .burger.is-open .burger-grid i:nth-child(3), .burger.is-open .burger-grid i:nth-child(7), .burger.is-open .burger-grid i:nth-child(9), .burger.is-open .burger-grid i:nth-child(5) { transform: scale(1.15); }
+@media (prefers-reduced-motion: reduce) { .burger-grid i { animation: none; } }

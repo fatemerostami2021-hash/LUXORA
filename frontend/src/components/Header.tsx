@@ -91,7 +91,7 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
             <Link href={accountHref} className="hidden rounded-full border border-[var(--hdr-line)] px-3 py-2 text-xs font-bold lg:block">{accountLabel}</Link>
             <Link href={cartHref} className="hidden rounded-full border border-[var(--hdr-line)] px-3 py-2 text-xs font-bold lg:block">{cartLabel}</Link>
             <button type="button" className={`burger lg:hidden ${open ? "is-open" : ""}`} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? t.nav.close : t.nav.menu} onClick={() => setOpen(!open)}>
-              <span className="burger-bars" aria-hidden><i /><i /><i /></span>
+              <span className="burger-grid" aria-hidden>{Array.from({ length: 9 }).map((_, k) => <i key={k} style={{ ["--d" as string]: `${[0, 1, 2, 1, 2, 3, 2, 3, 4][k] * 110}ms` }} />)}</span>
             </button>
           </div>
         </div>
