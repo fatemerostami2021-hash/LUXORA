@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-const themeScript = `document.documentElement.dataset.theme="light";if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("kin");if(window.trustedTypes&&trustedTypes.createPolicy){try{trustedTypes.createPolicy("default",{createScriptURL:function(u){var a=new URL(u,location.href);if(a.origin===location.origin)return u;throw new TypeError("Blocked script URL")}})}catch(e){}}`;
+const themeScript = `document.documentElement.dataset.theme="light";if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("kin");if(window.trustedTypes&&trustedTypes.createPolicy){try{trustedTypes.createPolicy("default",{createScriptURL:function(u){var a=new URL(u,location.href);if(a.origin===location.origin)return u;throw new TypeError("Blocked script URL")},createHTML:function(h){return h}})}catch(e){}}`;
 
 // This is the ONLY root layout (the only <html>). The old extra src/app/layout.tsx rendered a second
 // <html> around this one, which caused hydration errors when switching language.
