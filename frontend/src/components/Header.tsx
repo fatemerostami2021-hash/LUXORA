@@ -5,8 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dict, Locale } from "@/lib/i18n";
 import { MEGA } from "@/data/mega";
 import { getExternalHref } from "@/data/externalLinks";
-import Logo, { Wordmark } from "./Logo";
+import Logo from "./Logo";
 import LangMenu from "./LangMenu";
+import TypedWordmark from "./TypedWordmark";
 import { GREETING, useFestive } from "./festive";
 import LangList from "./LangList";
 import SearchPanel from "./SearchPanel";
@@ -69,7 +70,7 @@ export default function Header({ locale, t }: { locale: Locale; t: Dict }) {
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-5">
           <Link href={`/${locale}`} className="brand-link flex items-center gap-3" aria-label="LUXORA">
             <Logo size={46} />
-            <Wordmark />
+            <TypedWordmark />
           </Link>
 
           <nav aria-label={t.nav.main} className="hidden items-center gap-7 lg:flex">

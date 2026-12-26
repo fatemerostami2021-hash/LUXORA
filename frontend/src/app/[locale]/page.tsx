@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Storefront from "@/components/shop/Storefront";
+import BannerSlider from "@/components/shop/BannerSlider";
 import { shopProducts } from "@/data/shop";
 import { nameOf } from "@/components/shop/lib";
 import { SEO } from "@/components/shop/seoText";
@@ -29,12 +30,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   // Server-rendered product list for crawlers (the interactive grid above is client-side).
   const ld = { "@context": "https://schema.org", "@type": "ItemList", itemListElement: shopProducts.slice(0, 20).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_URL}/${locale}/product/${p.id}`, name: nameOf(p, locale) })) };
   const S = SEO[locale];
+  const page = { "@context": "https://schema.org", "@type": ["CollectionPage", "WebPage"], "@id": `${SITE_URL}/${locale}#page`, url: `${SITE_URL}/${locale}`, name: META[locale].title, description: META[locale].description, inLanguage: locale, isPartOf: { "@id": `${SITE_URL}/#website` }, about: { "@id": `${SITE_URL}/#store` }, primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_URL}/og-image.png` } };
   const faq = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: S.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(page).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      <Suspense fallback={<div className="mx-auto max-w-7xl px-5 py-24 text-center"><h1 className="sf-h1">{locale === "fa" ? "فروشگاه" : locale === "ar" ? "المتجر" : "Shop"}</h1></div>}>
+      <BannerSlider locale={locale} />
+      <Suspense fallback={<div aria-hidden="true" className="mx-auto max-w-7xl px-4 sm:px-5" style={{ minHeight: "46rem" }}><div className="mx-auto mt-6 h-24 max-w-md rounded-2xl bg-[var(--accent-soft)]" /><div className="mx-auto mt-4 h-16 max-w-3xl rounded-full bg-[var(--accent-soft)]" /><div className="mt-8 flex justify-center gap-4 overflow-hidden">{Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-20 w-20 shrink-0 rounded-full bg-[var(--accent-soft)]" />)}</div></div>}>
         <Storefront locale={locale} />
       </Suspense>
       <section className="mx-auto max-w-5xl px-4 pb-24 sm:px-5" aria-labelledby="seo-h">

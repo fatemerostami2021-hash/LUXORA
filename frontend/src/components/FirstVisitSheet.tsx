@@ -58,7 +58,7 @@ export default function FirstVisitSheet({ locale }: { locale: Locale }) {
 
   if (!show) return null;
   return (
-    <div role="dialog" aria-label="LUXORA" className="fixed inset-x-3 bottom-[5.6rem] z-[85] mx-auto max-w-xl overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_20px_60px_-15px_rgba(209,46,114,.55)]" style={{ animation: "lx-rise .45s cubic-bezier(.2,.8,.2,1)" }}>
+    <div role="dialog" aria-label="LUXORA" className="fixed inset-x-3 bottom-[5rem] z-[85] mx-auto max-w-xl overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_20px_60px_-15px_rgba(209,46,114,.55)]" style={{ animation: "lx-rise .45s cubic-bezier(.2,.8,.2,1)" }}>
       {canInstall && (
         <div className="flex items-start gap-3 p-4" style={{ background: "linear-gradient(135deg,#ffe3ee,#ffd0e2)" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

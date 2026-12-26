@@ -45,7 +45,7 @@ export default function ProductCard({ p, locale, priority = false }: { p: ShopPr
   return (
     <article ref={ref} onPointerMove={tilt} onPointerLeave={untilt} data-phase={phase} className={`sf-card group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-surface ${inCart ? "border-[var(--accent)]" : "border-line"}`}>
       <span className="sf-shine" aria-hidden="true" />
-      <Link href={href} className="relative block aspect-[6/5] overflow-hidden bg-[var(--accent-soft)]" >
+      <Link href={href} className="relative block aspect-[4/3] overflow-hidden sm:aspect-[6/5] bg-[var(--accent-soft)]" >
         <Image src={imgOf(p)} alt={nameOf(p, locale)} width={720} height={720} sizes="(min-width:1280px) 22vw, (min-width:768px) 30vw, 48vw" priority={priority}
           className={`h-full w-full object-cover object-[50%_46%] transition-transform duration-500 group-hover:scale-[1.04] ${out ? "opacity-60 grayscale-[.4]" : ""}`} />
         <span className="absolute start-2 top-2 flex flex-col gap-1">
@@ -54,7 +54,7 @@ export default function ProductCard({ p, locale, priority = false }: { p: ShopPr
         </span>
         {out && <span className="absolute inset-x-0 bottom-0 bg-black/55 py-1.5 text-center text-[.9rem] font-bold text-white">{t.outOfStock}</span>}
       </Link>
-      <div className="flex flex-1 flex-col gap-1 p-3">
+      <div className="flex flex-1 flex-col gap-1 p-2.5 sm:p-3">
         <p className="truncate text-[.88rem] font-bold text-muted" dir="ltr" style={{ textAlign: locale === "en" ? "left" : "right" }}>{p.brand}</p>
         <h3 className="sf-title text-[1.08rem] font-bold leading-6 text-fg"><Link href={href} className="hover:text-accent">{nameOf(p, locale)}</Link></h3>
         <div className="flex items-center justify-between gap-2">

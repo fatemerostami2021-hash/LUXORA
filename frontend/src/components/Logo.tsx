@@ -1,24 +1,27 @@
+import { useId } from "react";
 // Brand mark: a woman with long flowing hair. The eye winks and the sparkles twinkle (CSS only, see globals.css).
 export default function Logo({ size = 44 }: { size?: number }) {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const hair = `lxHair${uid}`, skin = `lxSkin${uid}`;
   return (
     <svg className="logo-mark" width={size} height={size} viewBox="0 0 64 64" role="img" aria-label="LUXORA">
       <defs>
-        <linearGradient id="lxHair" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={hair} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="var(--logo-a)" />
           <stop offset="1" stopColor="var(--logo-b)" />
         </linearGradient>
-        <linearGradient id="lxSkin" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={skin} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="var(--logo-skin-a)" />
           <stop offset="1" stopColor="var(--logo-skin-b)" />
         </linearGradient>
       </defs>
-      <circle cx="32" cy="32" r="30" fill="var(--logo-bg)" stroke="url(#lxHair)" strokeWidth="1.5" />
+      <circle cx="32" cy="32" r="30" fill="var(--logo-bg)" stroke={`url(#${hair})`} strokeWidth="1.5" />
       {/* long hair, behind the face */}
-      <path d="M32 7C18 7 13 19 14 31c.8 10-3 15-6 20 7 1 13-1 16-6 .8 5 3 9 8 13 5-4 7-8 8-13 3 5 9 7 16 6-3-5-6-10-6-20C51 19 46 7 32 7Z" fill="url(#lxHair)" />
+      <path d="M32 7C18 7 13 19 14 31c.8 10-3 15-6 20 7 1 13-1 16-6 .8 5 3 9 8 13 5-4 7-8 8-13 3 5 9 7 16 6-3-5-6-10-6-20C51 19 46 7 32 7Z" fill={`url(#${hair})`} />
       {/* face */}
-      <ellipse cx="32" cy="29" rx="10.500" ry="13" fill="url(#lxSkin)" />
+      <ellipse cx="32" cy="29" rx="10.500" ry="13" fill={`url(#${skin})`} />
       {/* fringe */}
-      <path d="M21 27c3-9 12-12 22-3-4-1-9 0-13 4-2 1-6 0-9-1Z" fill="url(#lxHair)" />
+      <path d="M21 27c3-9 12-12 22-3-4-1-9 0-13 4-2 1-6 0-9-1Z" fill={`url(#${hair})`} />
       {/* eyes: left winks */}
       <g className="logo-eye" style={{ transformOrigin: "27.5px 29.5px" }}><ellipse cx="27.500" cy="29.500" rx="1.600" ry="1.100" fill="var(--logo-ink)" /></g>
       <ellipse cx="36.500" cy="29.500" rx="1.600" ry="1.100" fill="var(--logo-ink)" />

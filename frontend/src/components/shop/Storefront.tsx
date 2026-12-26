@@ -7,7 +7,6 @@ import type { Locale } from "@/lib/i18n";
 import { shopCategories, shopProducts } from "@/data/shop";
 import { CloseIcon } from "@/components/Icons";
 import BigSearch from "./BigSearch";
-import BannerSlider from "./BannerSlider";
 import ProductCard from "./ProductCard";
 import { SHOP_TEXT } from "./text";
 import { SEO } from "./seoText";
@@ -127,8 +126,6 @@ export default function Storefront({ locale }: { locale: Locale }) {
 
   return (
     <>
-      {!filtered && <BannerSlider locale={locale} />}
-
       {/* Compact title + big search */}
       <section className="mx-auto max-w-7xl px-4 pb-2 pt-5 sm:px-5 sm:pt-7">
         <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-10">
@@ -162,13 +159,13 @@ export default function Storefront({ locale }: { locale: Locale }) {
       {/* Deals rail */}
       {!filtered && (
         <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-5" aria-labelledby="deals-h">
-          <div className="overflow-hidden rounded-3xl p-4 sm:p-6" style={{ background: "linear-gradient(135deg,#ff86b6,#d12e72)" }}>
-            <div className="mb-4 flex items-center justify-between gap-3 text-white">
-              <h2 id="deals-h" className="text-xl font-extrabold sm:text-2xl" style={{ fontFamily: "var(--font-sans)" }}>{t.deals}</h2>
-              <Link href={`/${locale}?deal=1#store`} className="rounded-full bg-white/20 px-4 py-2 text-[.9rem] font-bold text-white backdrop-blur hover:bg-white/30">{t.dealsAll}</Link>
+          <div className="overflow-hidden rounded-3xl p-3 sm:p-6" style={{ background: "linear-gradient(135deg,#ff86b6,#d12e72)" }}>
+            <div className="mb-3 flex items-center justify-between gap-2 text-white">
+              <h2 id="deals-h" className="text-lg font-extrabold leading-tight sm:text-2xl" style={{ fontFamily: "var(--font-sans)" }}>{t.deals}</h2>
+              <Link href={`/${locale}?deal=1#store`} className="shrink-0 whitespace-nowrap rounded-full bg-white/25 px-3.5 py-1.5 text-[.9rem] font-extrabold text-white backdrop-blur hover:bg-white/35">{t.dealsAll}</Link>
             </div>
             <ul className="sf-scroll flex snap-x gap-3 overflow-x-auto pb-2">
-              {deals.map((p) => <li key={p.id} className="w-[11.5rem] shrink-0 snap-start sm:w-[14rem]"><ProductCard p={p} locale={locale} /></li>)}
+              {deals.map((p) => <li key={p.id} className="w-[10.5rem] shrink-0 snap-start sm:w-[14rem]"><ProductCard p={p} locale={locale} /></li>)}
             </ul>
           </div>
         </section>
@@ -209,7 +206,7 @@ export default function Storefront({ locale }: { locale: Locale }) {
               </div>
             ) : (
               <>
-                <ul className="mt-4 grid auto-rows-fr grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
+                <ul className="mt-4 grid auto-rows-fr grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
                   {list.slice(0, shown).map((p, i) => <li key={p.id}><ProductCard p={p} locale={locale} priority={i < 4} /></li>)}
                 </ul>
                 {shown < list.length && <div className="mt-8 text-center"><button type="button" className="btn-ghost" onClick={() => setShown((s) => s + PAGE)}>{t.showMore} ({fmtNum(list.length - shown, locale)})</button></div>}
