@@ -23,6 +23,8 @@ export default function BannerSlider({ locale }: { locale: Locale }) {
   const n = BANNERS.length;
   const timer = useRef<number | undefined>(undefined);
   const go = useCallback((k: number) => setI(((k % n) + n) % n), [n]);
+  // Warm the browser cache with every slide right after the first paint, so no slide is ever blank when it slides in.
+  useEffect(() => { const id = window.setTimeout(() => BANNERS.forEach((b) => { const im = new window.Image(); im.src = `/images/shop/banners/${b.file}.webp`; }), 300); return () => window.clearTimeout(id); }, []);
   useEffect(() => { setReduce(window.matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
   useEffect(() => {
     if (paused || reduce) return;
@@ -36,7 +38,7 @@ export default function BannerSlider({ locale }: { locale: Locale }) {
           {BANNERS.map((b, k) => (
             <Link key={b.file} href={`/${locale}${b.href}`} className="block w-full shrink-0" aria-hidden={k !== i} tabIndex={k === i ? 0 : -1} aria-label={t.banners.alt[ALT_ORDER[k]]}>
               <span className="relative block">
-                <Image src={`/images/shop/banners/${b.file}.webp`} alt={t.banners.alt[ALT_ORDER[k]]} width={1500} height={337} sizes="100vw" priority={k === 0} className="w-full sm:h-auto max-sm:aspect-[16/9] max-sm:object-cover max-sm:object-[50%_50%]" />
+                <Image src={`/images/shop/banners/${b.file}.webp`} alt={t.banners.alt[ALT_ORDER[k]]} width={1500} height={337} sizes="100vw" priority={k === 0} unoptimized loading={k < 2 ? "eager" : "lazy"} className="w-full sm:h-auto max-sm:aspect-[16/9] max-sm:object-cover max-sm:object-[50%_50%]" />
                 <span dir="auto" className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent px-4 pb-8 pt-12 text-lg font-extrabold leading-snug text-white sm:hidden">{t.banners.alt[ALT_ORDER[k]]}</span>
               </span>
             </Link>
