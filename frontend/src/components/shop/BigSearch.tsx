@@ -22,12 +22,12 @@ export default function BigSearch({ locale, value, onSubmit }: { locale: Locale;
   const submit = (term: string) => { setOpen(false); onSubmit(term.trim()); };
   return (
     <form ref={box} role="search" onSubmit={(e) => { e.preventDefault(); submit(q); }} className="relative mx-auto w-full max-w-3xl">
-      <div className="flex items-center gap-2 rounded-[1.4rem] border-2 border-[var(--accent)] bg-surface p-1.5 shadow-[var(--shadow)] focus-within:ring-4 focus-within:ring-[var(--accent-soft)]">
-        <SearchIcon width={24} height={24} className="mx-2 shrink-0 text-accent" />
+      <div className="sf-search flex items-center gap-1.5 bg-surface p-1">
+        <SearchIcon width={20} height={20} className="mx-1.5 shrink-0 text-accent" />
         <input value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} type="search" inputMode="search" enterKeyHint="search" autoComplete="off"
-          placeholder={t.searchPlaceholder} aria-label={t.searchPlaceholder} className="h-12 min-w-0 flex-1 bg-transparent text-base text-fg outline-none placeholder:text-muted sm:h-14 sm:text-lg" />
+          placeholder={t.searchPlaceholder} aria-label={t.searchPlaceholder} className="h-10 min-w-0 flex-1 bg-transparent text-base text-fg outline-none placeholder:text-muted sm:h-12" />
         {q && <button type="button" aria-label="Clear" onClick={() => { setQ(""); submit(""); }} className="icon-btn !h-9 !w-9 shrink-0 !border-transparent text-muted"><CloseIcon width={16} height={16} /></button>}
-        <button type="submit" className="btn-primary !h-12 shrink-0 !px-6 text-base sm:!h-14 sm:!px-9">{t.searchBtn}</button>
+        <button type="submit" className="sf-add sf-add-search !w-auto shrink-0 px-5">{t.searchBtn}</button>
       </div>
       {open && (
         <div className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow)]">

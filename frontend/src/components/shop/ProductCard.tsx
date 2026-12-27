@@ -43,7 +43,7 @@ export default function ProductCard({ p, locale, priority = false }: { p: ShopPr
   const add = () => { addToCart(p.id); setDone(true); window.setTimeout(() => setDone(false), 1600); };
   const bt = BAR_TEXT[locale];
   return (
-    <article ref={ref} onPointerMove={tilt} onPointerLeave={untilt} data-phase={phase} className={`sf-card group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-surface ${inCart ? "border-[var(--accent)]" : "border-line"}`}>
+    <article ref={ref} onPointerMove={tilt} onPointerLeave={untilt} data-phase={phase} className={`sf-card sf-3d group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-surface ${inCart ? "border-[var(--accent)]" : "border-line"}`}>
       <span className="sf-shine" aria-hidden="true" />
       <Link href={href} className="relative block aspect-[4/3] overflow-hidden sm:aspect-[6/5] bg-[var(--accent-soft)]" >
         <Image src={imgOf(p)} alt={nameOf(p, locale)} width={720} height={720} sizes="(min-width:1280px) 22vw, (min-width:768px) 30vw, 48vw" priority={priority}

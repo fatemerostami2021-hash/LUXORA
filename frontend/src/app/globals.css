@@ -432,3 +432,35 @@ html.menu-open .chat-widget { display: none; }
 .chat-hint { max-width: 11rem; padding: .3rem .65rem; border-radius: .8rem; font-size: .72rem; line-height: 1.4; box-shadow: 0 6px 16px -8px rgba(184,31,94,.5); }
 @media (max-width: 640px) { .chat-hint { display: none; } .chat-widget { bottom: calc(4.9rem + env(safe-area-inset-bottom)) !important; } }
 @media (prefers-reduced-motion: reduce) { .chat-fab::before { animation: none; } }
+
+
+/* =====================================================================================================
+   Refined, layered ("3D") frames: thin borders, soft stacked shadows, bevelled buttons
+   ===================================================================================================== */
+:root { --edge: color-mix(in srgb, var(--accent) 22%, white); --lift: 0 1px 1px rgba(120,20,70,.06), 0 3px 6px -2px rgba(120,20,70,.10), 0 12px 22px -14px rgba(209,46,114,.35); }
+
+/* search box: hairline border + raised look + soft focus glow */
+.sf-search { border-radius: 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 0 rgba(209,46,114,.07), var(--lift); transition: box-shadow .25s, border-color .25s; }
+.sf-search:focus-within { border-color: var(--accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent), var(--lift); }
+
+/* product card: 1px edge, stacked shadows, subtle inner highlight */
+.sf-card.sf-3d { border-color: var(--edge); box-shadow: inset 0 1px 0 rgba(255,255,255,.95), var(--lift); }
+.sf-card.sf-3d:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 2px 4px rgba(120,20,70,.08), 0 18px 30px -14px rgba(209,46,114,.5); }
+.sf-card.sf-3d .sf-title { font-size: 1rem; }
+
+/* add-to-cart: smaller, bevelled key with a dark bottom edge that "presses" in */
+.sf-add { min-height: 2.15rem; padding: 0 .75rem; border-radius: .85rem; font-size: .88rem; letter-spacing: 0; gap: .3rem; background: linear-gradient(180deg, #f0609c 0%, #d12e72 55%, #b81f5e 100%); border: 1px solid #b0195a; text-shadow: 0 1px 0 rgba(90,0,40,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(90,0,40,.25), 0 2px 0 #9c1650, 0 6px 10px -4px rgba(184,31,94,.55); transition: transform .12s, box-shadow .12s, filter .2s; }
+.sf-add:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(90,0,40,.25), 0 3px 0 #9c1650, 0 10px 14px -6px rgba(184,31,94,.6); }
+.sf-add:active { transform: translateY(2px); box-shadow: inset 0 1px 2px rgba(90,0,40,.35), 0 0 0 #9c1650, 0 2px 4px -2px rgba(184,31,94,.5); }
+.sf-add.sf-incart { background: linear-gradient(180deg, #5a2a42 0%, #3a0f26 100%) !important; border-color: #2a0a1b; box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 0 #1d0614, 0 6px 10px -4px rgba(58,15,38,.5) !important; }
+.sf-add:disabled { background: linear-gradient(180deg, #b9aab1, #9a8a92); border-color: #8a7b83; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 2px 0 #7c6e75; }
+.sf-add-search { min-height: 2.4rem; font-size: .92rem; }
+
+/* header icon buttons, chips and drawer buttons: hairline + soft lift */
+.icon-btn { border-width: 1px; box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 2px 5px -2px rgba(120,20,70,.25); }
+.chip { padding: .3rem .85rem; font-size: .9rem; border-width: 1px; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 1px 3px -1px rgba(120,20,70,.2); }
+.btn-primary { border: 1px solid #b0195a; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 0 #9c1650, 0 8px 14px -6px rgba(184,31,94,.5); }
+.btn-primary:active { transform: translateY(2px); box-shadow: inset 0 1px 2px rgba(90,0,40,.35), 0 0 0 #9c1650; }
+.btn-ghost { border-width: 1px; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 5px -2px rgba(120,20,70,.22); }
+.luxora-bar { box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 2px 4px rgba(120,20,70,.08), 0 14px 30px -10px rgba(209,46,114,.5) !important; }
+@media (max-width: 640px) { .sf-add { font-size: .85rem; min-height: 2.05rem; } }
